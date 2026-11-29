@@ -58,12 +58,22 @@ for(const match of html.matchAll(/\b(?:href|src|srcset)="([^"\s]+)"/g)){
 }
 const index=fs.readFileSync(path.join(root,'blog/index.html'),'utf8');
 assert.ok(index.includes(`href="google-reviews-without-text-data-study.html"`));
-assert.ok(index.includes('dateModified":"2026-11-13"'));
+const collection=[...index.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+ .map(match=>JSON.parse(match[1])).find(schema=>schema['@type']==='CollectionPage');
+assert.equal(collection.mainEntity.itemListElement.filter(item=>item.url===origin+'/'+file).length,1);
+assert.match(collection.dateModified,/^\d{4}-\d{2}-\d{2}$/);
+assert.ok(collection.dateModified>=article.datePublished,'The collection cannot predate the study it lists');
 for(const f of ['sitemap.xml','feed.xml'])assert.ok(fs.readFileSync(path.join(root,f),'utf8').includes(origin+'/'+file));
 const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 for(const name of ['ratings','frames','places'])assert.ok(sitemap.includes(`google-text-coverage-${name}.svg`));
 const baseline=path.join(root,'.seo-private/text-coverage-20261113/before-hashes.json');
-if(fs.existsSync(baseline)){
+// These hashes describe the original publication, before subsequent articles and homepage releases.
+const checkOriginalRelease=process.argv.includes('--original-release')||collection.dateModified===article.datePublished;
+if(process.argv.includes('--original-release')){
+ assert.equal(collection.dateModified,article.datePublished,'Use the original study release for snapshot verification');
+ assert.ok(fs.existsSync(baseline),'The private publication hash manifest is required for snapshot verification');
+}
+if(checkOriginalRelease && fs.existsSync(baseline)){
  const hashes=JSON.parse(fs.readFileSync(baseline,'utf8')),crypto=require('node:crypto');
  const allowed=new Set(['_config.yml','build-blog.cjs','set-live-domain.cjs','launch-check.cjs','blog/index.html','feed.xml','sitemap.xml']);
  let protectedCount=0;

@@ -15,9 +15,9 @@ module.exports = {
   checkedLabel: 'November 2026',
   minutes: 4,
   serviceHref: '/#quote',
-  serviceLabel: 'Request a free assessment',
+  serviceLabel: 'Request an assessment of this disclosure',
   serviceSummary: 'Send the public review link and a brief description of what it exposes. Leave out the private detail itself. We can assess the policy issue and explain any paid work before you decide.',
-  relatedSlugs: ['review-report-evidence-checklist', 'google-review-removal-law-firms', 'report-google-reviews-child-care-centres'],
+  relatedSlugs: ['review-report-evidence-checklist', 'review-removal-questions-answered'],
   toc: [
     ['what-qualifies', 'Which details qualify?'],
     ['preserve', 'What to save privately'],
@@ -29,19 +29,22 @@ module.exports = {
 
     <h2 id="what-qualifies">Which details can you report?</h2>
     <p>Google’s personal information policy covers details about a living, identifiable person where exposure could put them at risk. It addresses information shared without consent and specifically covers sensitive information such as medical or identifying records. Context matters when a name or phone number appears. <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=en">Read the personal information section of Google’s Maps content policy</a>.</p>
-    <dl>
-      <dt><strong>A staff member’s private mobile number</strong></dt>
-      <dd>Explain that the number belongs to an individual and is used privately, if you know that firsthand. A number the merchant publishes for customers is a different case. Google allows merchants to publish business contact details.</dd>
-      <dt><strong>A doctor or lawyer named in a review</strong></dt>
-      <dd>Google allows the names of public-facing professionals who practise under their own names. If the review also identifies another patient or client and reveals a private detail, point to that separate disclosure.</dd>
-      <dt><strong>A home address or personal detail in a photo</strong></dt>
-      <dd>Describe where it appears, such as the second image showing a delivery label. If the address is also the business’s advertised location, say so. Explain what the image reveals about the individual.</dd>
-    </dl>
-    <p>For an office that handles confidential matters, the wording of a public reply matters too. A law firm can acknowledge a complaint without confirming who retained it. A child-care centre can explain how to raise a concern privately without confirming a child’s attendance. <a href="google-review-removal-law-firms.html">Review guidance for law firms</a> · <a href="report-google-reviews-child-care-centres.html">Review guidance for child-care centres</a>.</p>
+    <div class="data-table-wrap" role="region" aria-label="Private information examples" tabindex="0"><table>
+      <caption>Five fictional reviews and what a business owner could send for an initial assessment.</caption>
+      <thead><tr><th scope="col">What appears in the review</th><th scope="col">What to document privately</th><th scope="col">What the first assessment needs</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A photo of a delivery label showing “[private address removed]”</th><td>Note which photo reveals the home address and how you know it belongs to a private individual.</td><td>The review link, the photo’s position and the words “home address on a label.” Leave out the address.</td></tr>
+        <tr><th scope="row">A receptionist’s personal mobile number</th><td>Check whose number it is and whether the business publishes it as a contact number.</td><td>Identify the sentence and say how you know the number is private. Google allows merchants to publish business contact details.</td></tr>
+        <tr><th scope="row">The booking number printed on the clinic’s own website</th><td>Keep the public contact page showing how the clinic advertises that number.</td><td>Say that this is the published business line. If the post also contains a private number, identify its location separately.</td></tr>
+        <tr><th scope="row">A doctor named in a complaint</th><td>Check whether the doctor practises publicly under that name. Separately note any disclosure about another patient.</td><td>Specify which detail raises the concern. Google allows the names of public-facing professionals who do business under their names.</td></tr>
+        <tr><th scope="row">“I waited 45 minutes for my appointment.”</th><td>The reviewer described their own experience and identified nobody else.</td><td>This wording alone gives no privacy reason to report it. The practice can acknowledge the delay without discussing an individual booking.</td></tr>
+      </tbody></table></div>
+    <p class="table-scroll-hint">Scroll across to read all three columns.</p>
+    <p>A child-care centre faces a similar decision when replying to a parent. It can explain how to raise a concern privately without confirming whether a child attends. <a href="report-google-reviews-child-care-centres.html">Read the guide for child-care centres</a>.</p>
 
     <h2 id="preserve">What should you save privately?</h2>
     <ol>
-      <li>Copy the review link and note the date you saw it. Identify the exact sentence or attached image by its position.</li>
+      <li>Copy the review link and note the date you saw it. Identify the exact sentence or attached image by its position. If the disclosure is in a picture, see <a href="report-google-review-photo.html">how to report the individual photo</a>.</li>
       <li>Keep a screenshot in a restricted location if you need a record. Redact the identifying detail from any copy you share for advice. Avoid sending a whole patient file, contact list or unredacted ID.</li>
       <li>Write one sentence explaining whose information appears and why it is private. If you know the person did not consent, explain how you know. Leave uncertain facts out.</li>
     </ol>

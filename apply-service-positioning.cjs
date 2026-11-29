@@ -10,7 +10,7 @@ const metadata={
  'google-review-removal-policy.html':{title:'Google Review Removal Policies: What Qualifies',description:'Use a policy and evidence matrix to assess suspected fake, abusive or off-topic Google reviews. Compare reporting routes and examples of valid criticism.'},
  'google-review-removal-checker.html':{title:'Google Review Removal Checker | Free Policy Check',description:'Check a Google review for possible policy issues. Start with the wording or a link, answer up to two questions and get an evidence checklist.'},
  'google-review-case-tracker.html':{title:'Google Review Case Tracker | Free CSV Export',description:'Track Google review reports, appeal dates and outcomes in your browser. Export a CSV to keep records for several reviews or business locations.'},
- 'blog/index.html':{title:'Google Review Removal Guides, Tools & Research',description:'Find Google review pricing, reporting and appeal guides for Canadian businesses. Check review eligibility, prepare evidence and explore original research.'},
+ 'blog/index.html':{title:'Google Review Knowledge Centre | ReviewRemoval Canada',description:'Find sourced answers about Google review policies, reporting, appeals and Canadian privacy questions. Explore original research, case studies and free tools.'},
  'blog/report-google-review-appeal.html':{title:'Google Review Removal Status & One-Time Appeals',description:'Check a Google review report, learn what “appeal eligible” means and prepare a one-time appeal. Includes a case tracker for multiple reviews.'},
  'blog/review-removal-questions-answered.html':{title:'Google Review Removal FAQ | Fees & Getting Started',description:'See what to send, what the free assessment covers and when ReviewRemoval’s CAD $50 upfront and $125 success fees apply.'},
  'blog/review-report-evidence-checklist.html':{title:'Google Review Report Evidence | 5-Step Checklist',description:'Prepare evidence for a Google review report or appeal. Use a five-step checklist and see what records help support a specific policy concern.'},
@@ -26,9 +26,9 @@ const metadata={
  'blog/google-reviews-without-text-data-study.html':{title:'Google Reviews Without Text | 516,281-Record Study',description:'In a historical Alaska archive, 43.2% of cleaned Google review records lacked text. See how a text-only filter changes the sample and download the data.'}
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const caseGuideMetadata = new Map(require('./blog/case-guides-post.cjs').articles.map(article => [`blog/${article.slug}.html`, article]));
 function metadataFor(file){
- if(file==='blog/google-review-shares-private-information.html')return require('./blog/private-information-post.cjs');
- return metadata[file];
+ return metadata[file] || caseGuideMetadata.get(file);
 }
 
 

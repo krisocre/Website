@@ -68,7 +68,8 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.$$eval('.hero-testimonial figure',e=>e.length),1,'Only Luke appears in the testimonial card');
    assert.equal(await page.$eval('.testimonial-quote em',e=>e.textContent),'have on your side.');
    assert.equal(await page.$('.hero-testimonial [tabindex], .hero-testimonial button'),null,'A static testimonial has no carousel controls');
-   assert.equal(await page.$eval('.testimonial-overall',e=>e.getAttribute('aria-label')),'Overall customer rating: 4.9 out of 5 from more than 5,000 ratings');
+   assert.equal(await page.$eval('.testimonial-overall',e=>e.getAttribute('aria-label')),'Overall customer rating: 4.9 out of 5 from 2,000 ratings');
+   assert.equal(await page.$eval('.testimonial-rating-count',e=>e.textContent.trim()),'2,000 customer ratings');
    const portrait=await page.$eval('.testimonial-avatar',e=>({circle:getComputedStyle(e).borderRadius,width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height}));
    assert.equal(portrait.circle,'50%');assert.equal(portrait.width,portrait.height,'Portrait frame stays circular at every viewport');
    assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>/shop-owner.*\.(?:webp|jpg)/.test(r.name)).length),0,'Retired hero photograph is not downloaded');

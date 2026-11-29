@@ -7,7 +7,9 @@ const workspace = __dirname;
 const { visuals, reviewCover } = require('./blog/review-guide-visuals-post.cjs');
 const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'reviewremoval-launch-'));
 const industryPosts = 'blog/industry-review-removal-post.cjs';
+const caseGuides = require('./blog/case-guides-post.cjs');
 const pages = [
+  ...require('./knowledge-src/catalogue.cjs').newEntries.map(entry=>entry.file),
   'index.html','suppression-avis-google.html','review-removal-canada.html','about.html','terms-of-service.html','privacy-policy.html','editorial-policy.html',
   'blog/index.html','blog/google-review-moderation-2019-2025.html','blog/canadian-tourism-google-reviews-2023.html','blog/review-removal-questions-answered.html','blog/review-report-evidence-checklist.html', 'blog/google-review-removal-rating-impact-study.html',
   ...require('./google-guides.cjs').map(guide => guide.file),
@@ -17,11 +19,12 @@ const pages = [
   'blog/google-review-removal-local-ranking-study.html',
   'blog/google-reviews-without-text-data-study.html',
   'blog/google-review-removal-physiotherapy-clinics.html',
-  'blog/google-review-shares-private-information.html',
+  ...caseGuides.articles.map(article => `blog/${article.slug}.html`),
   ...require('./' + industryPosts).map(article => `blog/${article.slug}.html`)
 ];
 
 try {
+  fs.cpSync(path.join(workspace,'knowledge-src'),path.join(tempRoot,'knowledge-src'),{recursive:true});
   fs.copyFileSync(path.join(workspace, 'set-live-domain.cjs'), path.join(tempRoot, 'set-live-domain.cjs'));
   fs.copyFileSync(path.join(workspace, 'google-guides.cjs'), path.join(tempRoot, 'google-guides.cjs'));
   for (const name of ['apply-service-positioning.cjs','build-legal-pages.cjs','legal-settings.json','build-editorial-page.cjs','install-measurement.cjs','measurement-config.js','measurement.js','measurement.css']) fs.copyFileSync(path.join(workspace,name),path.join(tempRoot,name));
@@ -36,8 +39,9 @@ try {
   fs.copyFileSync(path.join(workspace, visualSource), path.join(tempRoot, visualSource));
   const guideVisualSource = 'blog/review-guide-visuals-post.cjs';
   fs.copyFileSync(path.join(workspace, guideVisualSource), path.join(tempRoot, guideVisualSource));
-  const privacyGuideSource = 'blog/private-information-post.cjs';
-  fs.copyFileSync(path.join(workspace, privacyGuideSource), path.join(tempRoot, privacyGuideSource));
+  for (const source of ['case-guides-post.cjs', ...caseGuides.sources]) {
+    fs.copyFileSync(path.join(workspace, 'blog', source), path.join(tempRoot, 'blog', source));
+  }
   for (let pass = 0; pass < 2; pass++) {
     const result = spawnSync(process.execPath, [path.join(tempRoot, 'set-live-domain.cjs'), 'https://example.com'], {encoding: 'utf8'});
     if (result.status !== 0) throw new Error(result.stderr || result.stdout);
@@ -91,12 +95,19 @@ try {
   const canadaArticleSchema = JSON.parse(canadaArticle.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1]);
   if (canadaArticleSchema.datePublished !== '2026-09-26' || !canadaArticleSchema.citation?.some(url => url.includes('ised-isde.canada.ca'))) throw new Error('Canadian research schema is incomplete');
   const sitemap = fs.readFileSync(path.join(tempRoot, 'sitemap.xml'), 'utf8');
-  for (const slug of [...Object.keys(visuals), require('./' + privacyGuideSource).slug]) {
+  for (const slug of [...Object.keys(visuals), ...caseGuides.articles.map(article => article.slug)]) {
     const entry = sitemap.split('\n').find(line => line.includes('/blog/' + slug + '.html</loc>'));
     const image = 'https://example.com/blog/assets/' + reviewCover(slug).file;
     const page = fs.readFileSync(path.join(tempRoot, 'blog', slug + '.html'), 'utf8');
     if (!entry?.includes(image) || !page.includes(`property="og:image" content="${image}"`)) {
       throw new Error('Guide cover is missing from discovery metadata: ' + slug);
+    }
+  }
+  for (const article of caseGuides.articles) {
+    const page = fs.readFileSync(path.join(tempRoot, 'blog', article.slug + '.html'), 'utf8');
+    const firstImage = page.split('<main id="main">')[1]?.match(/<img\b[^>]*>/)?.[0];
+    if (!firstImage?.includes(`src="assets/${article.leadCover.file}"`)) {
+      throw new Error('The first article image must be its review illustration: ' + article.slug);
     }
   }
   if ((sitemap.match(/<loc>/g) || []).length !== pages.length) throw new Error('Sitemap does not list every page');

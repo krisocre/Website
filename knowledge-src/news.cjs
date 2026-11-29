@@ -1,0 +1,12 @@
+module.exports = [{
+  slug:'google-maps-review-protection-updates', title:'What changed in Google Maps fake-review protections?',
+  answer:'Google’s April 2026 update describes alerts for unusual review activity. Its April 2025 update explains how Google revisits suspicious reviews after publication. The dates matter when interpreting either announcement.',
+  visual:['A spike in new ratings','An alert on the listing'],
+  sections:[
+    ['16 April 2026 · Alerts during suspicious spikes','Google announced a global rollout of protections for sudden spikes in spam reviews. It described removing fake content, temporarily pausing new reviews, notifying the owner and displaying a banner explaining the pause. Save the wording and the date if an alert appears on your listing. The alert concerns a pattern across contributions. It does not identify which individual customer, if any, violated a rule.'],
+    ['7 April 2025 · A published review can be checked again','Google described using longer-term signals to recheck reviews that looked genuine when they first appeared. It also discussed notices on profiles where fake reviews had been removed. A notice about removed fake engagement and an alert about incoming activity refer to different events. Read the actual wording before drawing a conclusion about a business.'],
+    ['What the annual totals measure','Google reported blocking or removing more than 292 million policy-violating reviews in 2025, up from more than 240 million in 2024. Both figures combine prevention and removal worldwide. They give neither the number of Canadian business reports nor the share of those reports that succeeded. A business cannot derive its odds of removal by dividing these two totals.'],
+    ['If an alert appears on your profile','Record the affected listing, the date and the displayed message. Keep separate links to specific reviews whose content you can assess. Use the Reviews Management Tool to check your own reports. A public profile notice and a decision on your individual report answer different questions.']
+  ],
+  sources:[['Google Maps · April 2026 business protection announcement','https://blog.google/products-and-platforms/products/maps/new-ways-were-protecting-businesses-on-maps/'],['Google Maps · April 2025 review integrity announcement','https://blog.google/products-and-platforms/products/maps/google-business-profiles-ai-fake-reviews/'],['Google Business Profile · Report and check reviews','https://support.google.com/business/answer/4596773?hl=en']]
+}];

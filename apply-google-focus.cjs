@@ -24,6 +24,7 @@ change('review-removal-canada.html',html=>{
   return addSection(html,'','<section class="section" id="case-tracker"','canada');
 });
 change('blog/index.html',html=>{
+  if (html.includes('class="knowledge-centre"')) return applyPositioning('blog/index.html',html);
   html=applyPositioning('blog/index.html',html);
   html=html.replace('Better decisions start with <em>better information.</em>','Google review removal,<br><em>clearly explained.</em>');
   html=html.replace('Canadian and platform-sourced research on review moderation, plus practical guides for business owners. Read the methods, check the citations and use the charts.','Start with Google review pricing, evidence and reporting guidance for Canadian businesses. Explore our original research on Google review moderation, with cited data and clear methods.');

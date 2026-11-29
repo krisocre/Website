@@ -1,3 +1,4 @@
+const { articles: caseGuides } = require('./case-guides-post.cjs');
 const visuals = {
   "google-reviews-without-text-data-study": {
     "category": "Research / Review text",
@@ -271,8 +272,10 @@ const visuals = {
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
 function reviewCover(slug) {
-  const privacyGuide = require('./private-information-post.cjs');
-  if (slug === privacyGuide.slug) return privacyGuide.leadCover;
+  const entry = require('../knowledge-src/catalogue.cjs').bySlug.get(slug);
+  if (entry) return {file:'kc-'+slug+'.webp',alt:entry.visual.join(' ? ')};
+  const guide = caseGuides.find(article => article.slug === slug);
+  if (guide) return guide.leadCover;
   const visual = visuals[slug];
   if (!visual) return undefined;
   return {

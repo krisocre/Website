@@ -1,4 +1,5 @@
 exclude:
+  - knowledge-src
   - workers
   - wrangler.jsonc
   - build-social-image.py

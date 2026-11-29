@@ -102,3 +102,7 @@ The feed uses canonical URLs and recorded publication dates. The domain launch
 check verifies the feed when changing hosts. After publishing, inspect the new
 article in Search Console and Bing Webmaster Tools and verify that the article,
 images, datasets and feed return successfully on the live domain.
+
+## Article artwork and homepage scope
+
+For both ReviewRemoval and ReviewsBoost, keep homepage visuals intact during blog work. Changing a homepage requires an explicit request. Lead each new article with an image that shows the review problem itself, such as a star rating, a review excerpt, a Maps location or a reporting screen. Choose an illustration specific enough that someone scanning the blog can tell which article answers their question. Label fictional examples and use the same artwork on the article, its archive card and its social preview.

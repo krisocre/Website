@@ -32,7 +32,8 @@ const pages = [
   'blog/google-review-removal-local-ranking-study.html',
   'blog/google-reviews-without-text-data-study.html',
   'blog/google-review-removal-physiotherapy-clinics.html',
-  'blog/google-review-shares-private-information.html',
+  ...require('./blog/case-guides-post.cjs').articles.map(article => `blog/${article.slug}.html`),
+  ...require('./knowledge-src/catalogue.cjs').newEntries.map(entry=>entry.file),
   ...industryArticles.keys()
 ];
 const escapeAttr = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
@@ -96,6 +97,15 @@ for (const relative of pages) {
   const shareImagePath = newCover ? `blog/assets/${newCover}` : shareImages[relative] || 'assets/reviewremoval-social.png';
   const shareImage = `${origin}/${shareImagePath}`;
   let schemaTag = '';
+  if (relative === 'blog/index.html' && html.includes('class="knowledge-centre"')) {
+    const items = [...html.matchAll(/<li data-summary="[^"]*"><a href="([^"]+)">([^<]+)<\/a>/g)].map(([,href,name],i)=>({
+      '@type':'ListItem', position:i+1, name:decodeEntities(name), url:new URL(href,canonical).href
+    }));
+    const collection = {'@context':'https://schema.org','@type':'CollectionPage',name:heading,url:canonical,
+      dateModified:'2026-11-28',inLanguage:'en-CA',publisher:{'@id':origin+'/#organization'},
+      mainEntity:{'@type':'ItemList',numberOfItems:items.length,itemListElement:items}};
+    schemaTag = '\n  <script type="application/ld+json">'+JSON.stringify(collection).replaceAll('<','\\u003c')+'</script>';
+  }
   if (isFrench) {
     schemaTag = `\n  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [
       { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: decodeEntities(title), description: decodeEntities(description), inLanguage: 'fr-CA', dateModified: '2026-11-24', isPartOf: { '@id': `${origin}/#website` }, mainEntity: { '@id': `${canonical}#service` } },
@@ -217,6 +227,10 @@ for (const relative of pages) {
       ]
     };
     schemaTag += `\n  <script type="application/ld+json">${JSON.stringify(breadcrumbs).replaceAll('<', '\\u003c')}</script>`;
+    if (require('./knowledge-src/catalogue.cjs').bySlug.get(path.basename(relative,'.html'))?.group === 'tools') {
+      const app={'@context':'https://schema.org','@type':'WebApplication',url:canonical,name:heading,applicationCategory:'BusinessApplication',operatingSystem:'Any',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'CAD'}};
+      schemaTag+='\n  <script type="application/ld+json">'+JSON.stringify(app).replaceAll('<','\\u003c')+'</script>';
+    }
     if (relative === 'google-review-removal-checker.html') {
       schemaTag += `\n  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication',
         name: 'Google review removal checker', url: canonical, applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser',
