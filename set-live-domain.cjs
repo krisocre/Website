@@ -32,6 +32,7 @@ const pages = [
   'blog/google-review-removal-local-ranking-study.html',
   'blog/google-reviews-without-text-data-study.html',
   'blog/google-review-removal-physiotherapy-clinics.html',
+  'blog/google-review-shares-private-information.html',
   ...industryArticles.keys()
 ];
 const escapeAttr = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');

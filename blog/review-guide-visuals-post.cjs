@@ -271,6 +271,8 @@ const visuals = {
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
 function reviewCover(slug) {
+  const privacyGuide = require('./private-information-post.cjs');
+  if (slug === privacyGuide.slug) return privacyGuide.leadCover;
   const visual = visuals[slug];
   if (!visual) return undefined;
   return {

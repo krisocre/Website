@@ -17,6 +17,7 @@ const pages = [
   'blog/google-review-removal-local-ranking-study.html',
   'blog/google-reviews-without-text-data-study.html',
   'blog/google-review-removal-physiotherapy-clinics.html',
+  'blog/google-review-shares-private-information.html',
   ...require('./' + industryPosts).map(article => `blog/${article.slug}.html`)
 ];
 
@@ -35,6 +36,8 @@ try {
   fs.copyFileSync(path.join(workspace, visualSource), path.join(tempRoot, visualSource));
   const guideVisualSource = 'blog/review-guide-visuals-post.cjs';
   fs.copyFileSync(path.join(workspace, guideVisualSource), path.join(tempRoot, guideVisualSource));
+  const privacyGuideSource = 'blog/private-information-post.cjs';
+  fs.copyFileSync(path.join(workspace, privacyGuideSource), path.join(tempRoot, privacyGuideSource));
   for (let pass = 0; pass < 2; pass++) {
     const result = spawnSync(process.execPath, [path.join(tempRoot, 'set-live-domain.cjs'), 'https://example.com'], {encoding: 'utf8'});
     if (result.status !== 0) throw new Error(result.stderr || result.stdout);
@@ -88,7 +91,7 @@ try {
   const canadaArticleSchema = JSON.parse(canadaArticle.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1]);
   if (canadaArticleSchema.datePublished !== '2026-09-26' || !canadaArticleSchema.citation?.some(url => url.includes('ised-isde.canada.ca'))) throw new Error('Canadian research schema is incomplete');
   const sitemap = fs.readFileSync(path.join(tempRoot, 'sitemap.xml'), 'utf8');
-  for (const slug of Object.keys(visuals)) {
+  for (const slug of [...Object.keys(visuals), require('./' + privacyGuideSource).slug]) {
     const entry = sitemap.split('\n').find(line => line.includes('/blog/' + slug + '.html</loc>'));
     const image = 'https://example.com/blog/assets/' + reviewCover(slug).file;
     const page = fs.readFileSync(path.join(tempRoot, 'blog', slug + '.html'), 'utf8');

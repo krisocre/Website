@@ -76,7 +76,7 @@ module.exports = [
       <h2 id="records">Check the scope, change orders and handoff notes</h2>
       <p>The Canadian Home Builders’ Association explains how written contracts set out the work and payment milestones, and how change orders record alterations. Those records can help your team establish what it was responsible for and identify who should handle a complaint. <a href="https://www.chba.ca/contracts-get-it-in-writing/">CHBA guidance on renovation contracts</a>.</p>
       <ul>
-        <li><strong>Unrelated job.</strong> Keep the review link and highlight the detail that points to a different company, location or service. Use a public reference where possible.</li>
+        <li><strong>Unrelated job.</strong> Keep the review link and highlight the detail that points to a different company, location or service. For a disputed furnace or boiler call, see <a href="remove-fake-google-reviews-hvac-companies.html#dispatch">how an HVAC contractor can check its dispatch log</a>.</li>
         <li><strong>Your project, disputed details.</strong> Check the agreed scope, any changes and the timeline. A real disagreement about a delay or invoice is a service matter unless the post also raises a policy concern.</li>
         <li><strong>Abusive post or payment demand.</strong> Preserve the original messages, timestamps and review URLs. A short chronology helps document what happened. <a href="https://support.google.com/business/answer/16404809">Google’s extortion reporting guidance</a>.</li>
       </ul>

@@ -55,7 +55,7 @@ module.exports = {
       <li><strong>Off-topic content.</strong> The review is an advertisement or clearly describes an unrelated business. Preserve the specific wording that connects it to the other business.</li>
       <li><strong>Harassment or private information.</strong> A review threatens staff or shares private contact or health details. Document the concern securely and use the appropriate reporting route.</li>
     </ul>
-    <p>A real complaint about a cancellation fee, wait time or communication can tell you what to fix for the next patient. If you reply publicly, keep it general and invite the person to contact the practice privately. Keep treatment details and records out of public replies. <a href="https://collegept.org/standard/communication-standard/">College of Physiotherapists of Ontario communication standard</a>.</p>
+    <p>A real complaint about a cancellation fee, wait time or communication can tell you what to fix for the next patient. If you reply publicly, keep it general and invite the person to contact the practice privately. Keep treatment details and records out of public replies. If your practice also offers aesthetic treatments, our <a href="is-google-review-removal-worth-it-med-spas.html#privacy">med spa guide covers what a clinic can share about a review</a>. <a href="https://collegept.org/standard/communication-standard/">College of Physiotherapists of Ontario communication standard</a>.</p>
 
     ${evidencePanel('Keep the public review link and the date it appeared.', 'Identify a verifiable detail about the service or location.', 'Keep patient names, appointment records and clinical details within the practice.')}
     <h2 id="manage">Hand the reporting work to ReviewRemoval</h2>

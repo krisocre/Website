@@ -309,7 +309,7 @@ const posts = [
       `],
       ['share', "Keep client files and the public response separate", `
         <p>The Law Society of Ontario’s confidentiality rule and commentary explain the limits on sharing information learned through a professional relationship, including why it can be sensitive to confirm who sought advice. Have the firm review any proposed response or report that touches on confidential information. A review can be assessed using its public wording and publicly verifiable facts. <a href="https://www.lso.ca/uploadedFiles/NewRulesofProfessionalConduct-effectiveOct2014.pdf">Law Society of Ontario rules, section 3.3</a>.</p>
-        <p>A post about a real call or invoice may be better handled through the firm’s private complaints channel. If the wording raises a genuine policy concern, save it without copying client files, matter numbers or identifying details into an assessment form.</p>
+        <p>A post about a real call or invoice may be better handled through the firm’s private complaints channel. If the wording raises a genuine policy concern, save it without copying client files, matter numbers or identifying details into an assessment form. If the reviewer posts a personal phone number or home address, see <a href="google-review-shares-private-information.html">how to report private information in a Google review</a>.</p>
       `],
       ['cost', "Compare internal time with the scope of paid help", `
         <p>Include time for preserving evidence, checking what can be shared, writing the report and following the status. In the scenario below, two staff hours cost CAD $200 at a blended CAD $100 per hour. Use your own internal cost and retain time for the review and approval your firm would still need to do.</p>

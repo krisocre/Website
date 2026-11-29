@@ -26,7 +26,10 @@ const metadata={
  'blog/google-reviews-without-text-data-study.html':{title:'Google Reviews Without Text | 516,281-Record Study',description:'In a historical Alaska archive, 43.2% of cleaned Google review records lacked text. See how a text-only filter changes the sample and download the data.'}
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function metadataFor(file){ return metadata[file]; }
+function metadataFor(file){
+ if(file==='blog/google-review-shares-private-information.html')return require('./blog/private-information-post.cjs');
+ return metadata[file];
+}
 
 
 function applyPositioning(file,html){
