@@ -56,6 +56,12 @@ html:has(> body.home-page){scroll-padding-top:20px}
   .home-page .testimonial-next p:first-child{margin-bottom:4px;font-size:15px;color:var(--ink)}
   .home-page .testimonial-next a{display:inline-block;min-height:44px;line-height:44px;padding-bottom:0;border-bottom:0;color:var(--accent-dark);text-decoration-skip-ink:none}
 }
+.home-page .service-at-a-glance{padding-top:clamp(16px,2vw,28px);background:var(--cream)}
+.home-page .service-at-a-glance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 auto;padding:15px 0;border-radius:4px;background:var(--navy);color:#fff;font-size:14px;line-height:1.45}
+.home-page .service-at-a-glance-grid>div{padding-inline:clamp(15px,2.3vw,29px)}
+.home-page .service-at-a-glance-grid>div+div{border-inline-start:1px solid #496770}
+.home-page .service-at-a-glance-grid dt{font-weight:700}
+.home-page .service-at-a-glance-grid dd{margin:3px 0 0;color:#e0e9e5}
 .home-page .pricing-section{padding:65px 0;background:var(--cream)}
 .home-page .pricing-grid{grid-template-columns:1fr .87fr;gap:88px;align-items:center}
 .home-page .pricing-intro h2{max-width:480px;margin-bottom:15px}
@@ -119,11 +125,12 @@ html:has(> body.home-page){scroll-padding-top:20px}
 .home-page .submit-button{width:100%;font-size:15px}
 .home-page .form-help{margin:12px 0 0;color:#506269;font-size:12px;line-height:1.55}
 .home-page .form-message{margin-bottom:0}
-.home-page .quote-summary{order:0;position:sticky;top:24px;padding:27px;background:#f7f3ec}
+.home-page .quote-summary{order:0;position:sticky;top:24px;padding:27px;background:#fff}
 .home-page .summary-top>span{font-size:11px;color:#8c3e27}
 .home-page .summary-top h3{font-size:29px;margin:13px 0 6px}
 .home-page .summary-top p{color:#506269;font-size:14px}
 .home-page .summary-lines>div{font-size:14px;padding:14px 0}
+.home-page .summary-lines strong{font-size:23px;font-weight:400}
 .home-page .summary-total{padding:19px 0;font-size:14px}
 .home-page .summary-total strong{font-size:28px}
 .home-page .summary-note{font-size:13px;color:#506269}
@@ -253,6 +260,10 @@ html:has(> body.home-page){scroll-padding-top:20px}
   .home-page .testimonial-avatar{width:112px;height:112px;margin-top:0;margin-bottom:13px}
   .home-page .testimonial-quote{margin:0 0 18px}
   .home-page .testimonial-quote p{font-size:26px}
+  .home-page .service-at-a-glance-grid{grid-template-columns:minmax(0,1fr);padding:3px 14px}
+  .home-page .service-at-a-glance-grid>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;padding:9px 0}
+  .home-page .service-at-a-glance-grid>div+div{border-inline-start:0;border-block-start:1px solid #496770}
+  .home-page .service-at-a-glance-grid dd{margin:0}
   .home-page .pricing-section{padding:43px 0 46px}
   .home-page .pricing-grid{grid-template-columns:1fr;gap:27px}
   .home-page .pricing-intro h2{font-size:34px;margin-bottom:13px}
@@ -387,4 +398,34 @@ html:has(> body.home-page){scroll-padding-top:20px}
   .home-page:lang(en-CA) .site-header .brand-mark{width:26px;height:26px;font-size:17px}
   .home-page:lang(en-CA) .site-header .brand-name{font-size:clamp(16px,5.625vw,19px)}
   .home-page:lang(en-CA) .site-header .brand-name small{letter-spacing:.14em}
+}
+
+.home-page .assessment-steps p { font-size: 15px; line-height: 1.65; }
+.home-page .assessment-steps a,
+.home-page .process-notes a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.home-page .process-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 36px;
+  padding: 24px 28px;
+  border: 1px solid #d9e2dd;
+  border-radius: 6px;
+  background: #f5f7f4;
+}
+.home-page .process-notes > div + div {
+  padding-inline-start: 28px;
+  border-inline-start: 1px solid #d9e2dd;
+}
+.home-page .process-notes h3 { margin: 0 0 8px; font-size: 21px; }
+.home-page .process-notes p { margin: 0 0 10px; font-size: 15px; line-height: 1.65; color: var(--muted); }
+.home-page .process-notes a { font-size: 14px; font-weight: 600; }
+
+@media (max-width: 680px) {
+  .home-page .process-notes { grid-template-columns: 1fr; gap: 18px; margin-top: 20px; padding: 18px; }
+  .home-page .process-notes > div + div { padding: 18px 0 0; border: 0; border-top: 1px solid #d9e2dd; }
 }

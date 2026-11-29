@@ -98,6 +98,36 @@ const leadTrafficSource = (() => {
 })();
 // END LEAD TRAFFIC SOURCE
 
+// A vertical arrow describes an in-page jump. Links to another local page go forward.
+{
+  const pagePath = path => path.replace(/\/index\.html$/, '/');
+  const siteHosts = ['reviewremoval.ca', 'www.reviewremoval.ca'];
+  for (const link of document.querySelectorAll('a[href]:not([href^="#"]):not([download])')) {
+    if (!/[\u2191\u2193]\s*$/.test(link.textContent)) continue;
+    if (link.origin !== location.origin && !siteHosts.includes(link.hostname)) continue;
+    if (!/(?:\/|\.html)$/i.test(link.pathname)) continue;
+    if (link.origin === location.origin && pagePath(link.pathname) === pagePath(location.pathname)
+        && link.search === location.search) continue;
+
+    const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+    let lastText;
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.data.trim()) lastText = node;
+    }
+    const verticalArrow = /[\u2191\u2193]\s*$/;
+    if (!lastText || !verticalArrow.test(lastText.data)) continue;
+    if (lastText.parentElement.closest('[aria-hidden="true"]')) {
+      lastText.data = lastText.data.replace(verticalArrow, '\u2192');
+    } else {
+      lastText.data = lastText.data.replace(verticalArrow, '');
+      const arrow = document.createElement('span');
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '\u2192';
+      lastText.after(arrow);
+    }
+  }
+}
+
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.primary-nav');
 const frenchPage = document.documentElement.lang === 'fr-CA';
@@ -107,6 +137,7 @@ const closeMenu = pageText('Close menu', 'Fermer le menu');
 
 if (menuButton && navigation) {
   const links = Array.from(navigation.querySelectorAll('a[href]'));
+  const visibleLinks = () => links.filter(link => link.getClientRects().length);
   const mobile = window.matchMedia('(max-width: 960px)');
 
   function setMenu(open) {
@@ -118,7 +149,7 @@ if (menuButton && navigation) {
   menuButton.addEventListener('click', event => {
     const open = !navigation.classList.contains('is-open');
     setMenu(open);
-    if (open && event.detail === 0) links[0]?.focus();
+    if (open && event.detail === 0) visibleLinks()[0]?.focus();
   });
 
   document.addEventListener('keydown', event => {
@@ -128,11 +159,12 @@ if (menuButton && navigation) {
       menuButton.focus();
       return;
     }
-    const index = links.indexOf(document.activeElement);
+    const items = visibleLinks();
+    const index = items.indexOf(document.activeElement);
     if (index < 0 || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return;
     event.preventDefault();
     const offset = event.key === 'ArrowDown' ? 1 : -1;
-    links[(index + offset + links.length) % links.length].focus();
+    items[(index + offset + items.length) % items.length].focus();
   });
 
   mobile.addEventListener?.('change', event => {
