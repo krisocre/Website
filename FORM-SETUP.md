@@ -1,5 +1,24 @@
 # ReviewRemoval quote forms - verified standalone backend
 
+## Owner notification email
+
+The email includes name, business name, and email. Submitted links appear once in the Links section. Extra context contains the customer's comment when supplied. The Google Sheet retains the full lead, including pricing, review count and referral attribution.
+
+To activate this format, copy [google-apps-script.gs](google-apps-script.gs) into `Code.gs` in the existing separate ReviewRemoval project. Choose **Deploy → Manage deployments → Edit → New version → Deploy** for its current web app. Keep the same URL, Script Properties and sheet headers. The older dated release notes below describe the previous email format.
+
+## Referring website in lead notes — November 30, 2026
+
+New enquiries from both language forms include two lines at the start of Reason (column L), for example:
+
+```text
+[Traffic Source: Referral / other]
+[Referring website: news.example.ca]
+```
+
+The form also sends a `referring_website` field containing the validated external hostname, or an empty string. Publishing the website files enables the two lines in the existing Reason column. Column M continues to group leads by traffic category.
+
+The domain comes from the browser's actual referrer. An ad tag can identify a paid visit even if the host is missing. The form displays `Not provided` when the browser omits the domain or the visitor's privacy choices prevent attribution. Paths, query strings, IP addresses and internal hostnames are excluded. A consented visit carries its source and domain together in the same tab for up to 30 minutes. Before a consent choice, only the current page context is available. Previous lead records are unaffected.
+
 ## November 17: restore Cloudflare Turnstile
 
 Verification is prepared as enabled in both local files: **TURNSTILE_PAUSED = false**.
@@ -231,9 +250,9 @@ To activate the optional dedicated column/top email line:
 
 Labels include **Paid - Google Ads**, **Paid - Other campaign**, **Organic - Google**, **Organic - Bing**, **Organic - Other search**, **Referral / other** and **Direct / unknown**. Unknown or forged enum values become the fixed unknown label, without rejecting an otherwise valid lead.
 
-Classification uses valid-format Google click indicators, known UTM medium/source values, or recognised search-referrer hostnames. A campaign tag takes precedence over a search referrer. Incomplete campaign tags remain unknown. Only an enum and expiry can enter session storage; no full URL, search term, referrer URL, click ID or free-form campaign value is stored or forwarded with the lead.
+Classification uses valid-format Google click indicators, known UTM medium/source values, or recognised search-referrer hostnames. A campaign tag takes precedence over a search referrer. Incomplete campaign tags remain unknown. The current version can retain the category, expiry and external referring hostname in session storage. The lead excludes referrer paths, search terms, click IDs and free-form campaign values.
 
-Paid attribution requires the existing advertising-measurement consent. Organic/referral attribution requires analytics consent. Declined/missing consent stays unknown. Only the current tab's most recent known entry source is carried across internal/direct navigation, for at most 30 minutes; a new external entry can replace it. Storage failures preserve current-page classification where permitted and never block the form. The source cache is cleared when the relevant consent is withdrawn or expires. No new cookies are introduced.
+Before the visitor makes a choice, the form can use current-page context without storage. To carry paid attribution across pages, the existing advertising consent is required. Carrying other sources requires analytics consent. A relevant opt-out or Global Privacy Control suppresses attribution. A new external entry can replace the current tab's source. The cache expires after 30 minutes. Storage failures still allow the form to work.
 
 This is **browser-detected visit attribution**, not verified Google Ads billing data, GA4's attribution model or proof that an ad caused a sale. Untagged ads, stripped referrers, browser restrictions and missing consent can prevent or distort classification. Enable Google Ads auto-tagging and verify with the actual account before relying on paid reporting. Historical rows are not backfilled or guessed. An older frontend remains compatible and produces the unknown label with the new backend.
 

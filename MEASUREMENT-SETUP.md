@@ -1,5 +1,9 @@
 # ReviewRemoval conversion measurement — updated November 22, 2026
 
+## Referring websites on lead records — November 30, 2026
+
+The private lead attribution record pairs the existing channel with the external referring hostname when available. Its consent and expiry follow the existing channel rules. The source and hostname appear in the lead sheet's Reason column. The current owner email contains the contact details, submitted links and customer comments. Analytics events exclude the hostname. See FORM-SETUP.md for deployment and missing-source behaviour.
+
 ## Cookie prompt restored — November 22, 2026
 
 Visitors without a saved choice see a compact card at the bottom right on
@@ -481,11 +485,11 @@ unchanged. UTM-tagged visits can receive a coarse lead label after appropriate
 consent without enabling the Google collection that the existing URL guard
 suppresses. The label is not a replacement for account-level Ads attribution.
 
-Paid labels require advertising consent; organic/referral labels require
-analytics consent. Missing/declined consent or insufficient evidence remains
-Direct / unknown. A 30-minute same-tab source enum/expiry cache preserves
-permitted entry information across internal navigation. No raw click ID, UTM
-value, referrer URL, search query or lead PII is stored in that cache.
+Before a measurement choice the form can read its current landing context.
+Storage requires advertising consent for paid sources or analytics consent for
+other sources. The 30-minute same-tab record holds the source, its expiry and
+the external referring hostname when supplied. A relevant opt-out or Global
+Privacy Control suppresses both the category and hostname.
 
 Run `node lead-source-check.cjs` and the existing security/measurement checks.
 Activation requires adding Traffic Source in M1 and updating the SAME separate

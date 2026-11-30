@@ -22,11 +22,6 @@ function submissionAcknowledgements(value) {
   return { text: text.replace(record, ''), records: text.match(record) || [] };
 }
 
-// Hide generated metadata in emails; customer notes/source/references remain.
-function notificationBodyWithoutAcknowledgement(body) {
-  return submissionAcknowledgements(body).text;
-}
-
 // Caller holds the script lock. Archive first; clear only the matching cell.
 function archiveAcknowledgementRow(spreadsheet, leadSheet, rowNumber, brand, expectedReason) {
   try {
@@ -115,6 +110,32 @@ function processExistingAcknowledgements(brand, dryRun) {
 function previewAcknowledgementCleanup() { return processExistingAcknowledgements('ReviewRemoval', true); }
 function cleanExistingAcknowledgements() { return processExistingAcknowledgements('ReviewRemoval', false); }
 
+function enquiryLinks(data) {
+  var links = [];
+  [data.business_url, data.review_links].forEach(function (field) {
+    String(field || '').split(/\r?\n/).forEach(function (line) {
+      line = line.trim();
+      // Older forms also accept several links on one line, or a free-text location.
+      var entries = /^https?:\/\//i.test(line) ? line.split(/[,;]?[ \t]+(?=https?:\/\/)/i) : [line];
+      entries.forEach(function (entry) {
+        if (entry && entry !== 'N/A' && links.indexOf(entry) === -1) links.push(entry);
+      });
+    });
+  });
+  return links;
+}
+
+function enquiryContext(reason) {
+  // The website prepends attribution to Reason and appends the acknowledgement.
+  // Remove generated lines in the email only, retaining the customer's own wording.
+  var raw = String(reason || '').trim();
+  var parts = submissionAcknowledgements(raw);
+  var text = parts.text.trim();
+  var reference = /(?:^|\r?\n)Request reference: RB-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+  if (parts.records.length && reference.test(raw)) text = text.replace(reference, '');
+  return text.replace(/^\[Traffic Source: [^\r\n\]]+\](?:\r?\n\[Referring website: [^\r\n\]]+\])?(?:\r?\n|$)/, '').trim();
+}
+
 function doPost(e) {
   try {
     var data = (e && e.parameter) || {};
@@ -199,29 +220,23 @@ function doPost(e) {
       }
     } finally { if (writeLock) writeLock.releaseLock(); }
 
-    var formType = selectedPlan !== 'N/A' ? 'New Order Placement' : 'New Assessment / Quote Request';
-    var subject = formType + ' from ' + fullName;
-    var body = 'You received a new ReviewRemoval submission!\n\n' +
-      'Form Type: ' + formType + '\n' +
-      'Traffic Source: ' + trafficSource + '\n' +
-      'Selected Plan: ' + selectedPlan + '\n' +
-      'Full Name: ' + fullName + '\n' +
-      'Business Name: ' + businessName + '\n' +
-      'Email Address: ' + email + '\n' +
-      'Phone: ' + phone + '\n' +
-      'Preferred Contact Method: ' + contactMethod + '\n' +
-      'Contact Detail: ' + contactInfo + '\n' +
-      'Business profile or review URL: ' + businessUrl + '\n' +
-      'Reviews to Remove: ' + reviewCount + '\n' +
-      'Review Links: ' + reviewLinks + '\n' +
-      'Reason: ' + reason + '\n';
-
     var ownerEmail = PropertiesService.getScriptProperties().getProperty('NOTIFICATION_EMAIL') ||
       Session.getEffectiveUser().getEmail();
     var notificationSent = false;
     if (ownerEmail) {
       try {
-        MailApp.sendEmail(ownerEmail, subject, notificationBodyWithoutAcknowledgement(body));
+        var subject = 'ReviewRemoval enquiry – ' + businessName.replace(/[\r\n]+/g, ' ').trim().slice(0, 180);
+        var lines = ['Name: ' + fullName, 'Business name: ' + businessName, 'Email: ' + email.trim()];
+        var links = enquiryLinks(data);
+        var context = enquiryContext(data.reason).split(/\r?\n/).filter(function (line) {
+          var link = line.trim();
+          if (!/^(?:https?:\/\/|www\.)\S+$/i.test(link)) return true;
+          if (links.indexOf(link) === -1) links.push(link);
+          return false;
+        }).join('\n').trim();
+        if (links.length) lines.push('', 'Links:', links.join('\n'));
+        if (context) lines.push('', 'Extra context:', context);
+        MailApp.sendEmail(ownerEmail, subject, lines.join('\n'));
         notificationSent = true;
       } catch (mailError) {
         console.error('Sheet row saved, but owner notification failed: ' + mailError);
@@ -242,7 +257,7 @@ function doPost(e) {
 }
 
 // Client-detected attribution is a descriptive hint, not verified ad billing data.
-// Only fixed labels can enter Sheets/email; never store raw referrer/query values.
+// The dedicated Traffic Source column uses only these fixed labels.
 function reviewRemovalTrafficSource(value) {
   var labels = {
     paid_google: 'Paid - Google Ads', paid_chatgpt: 'Paid - ChatGPT Ads', paid_other: 'Paid - Other campaign',

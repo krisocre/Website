@@ -46,7 +46,7 @@ try {
     const result = spawnSync(process.execPath, [path.join(tempRoot, 'set-live-domain.cjs'), 'https://example.com'], {encoding: 'utf8'});
     if (result.status !== 0) throw new Error(result.stderr || result.stdout);
   }
-  const privacyRelease = '2026-11-23';
+  const privacyRelease = '2026-11-30';
   const oldPolicy = 'legal-versions/policies-2026-10-27.json';
   const policyPath = `legal-versions/policies-${privacyRelease}.json`;
   const publishedPrivacy = fs.readFileSync(path.join(tempRoot, 'privacy-policy.html'), 'utf8');

@@ -66,7 +66,7 @@ const server=http.createServer((req,res)=>{
   const second=await open({sharedContext:test.context});
   await choose(second.page,'reject');
   await page.waitForFunction(()=>ReviewRemovalMeasurement.status().choiceRecorded && document.querySelector('#measurement-preferences').hidden);
-  assert.equal(await page.evaluate(()=>leadTrafficSource.get()),'unknown');
+  assert.deepEqual(await page.evaluate(()=>leadTrafficSource.get()),{source:'unknown',website:''});
   assert.equal(await page.$eval('.measurement-settings',button=>button.getAttribute('aria-expanded')),'false');
   await second.page.evaluate(()=>localStorage.clear());
   await page.waitForFunction(()=>!ReviewRemovalMeasurement.status().choiceRecorded && !document.querySelector('#measurement-preferences').hidden);

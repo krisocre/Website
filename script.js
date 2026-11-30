@@ -1,5 +1,5 @@
 // BEGIN LEAD TRAFFIC SOURCE
-// Coarse visit attribution for the private lead record, never analytics events.
+// Visit attribution for the private lead record, never analytics events.
 const leadTrafficSource = (() => {
   const storageKey = 'reviewremoval.lead-source.v1';
   const lifetime = 30 * 60 * 1000;
@@ -7,6 +7,21 @@ const leadTrafficSource = (() => {
   const sources = ['paid_google', 'paid_chatgpt', 'paid_other', 'organic_google', 'organic_bing', 'organic_other', 'referral'];
   const googleHosts = /(^|\.)google\.(com|ca|co\.uk|com\.au|fr|de|ie|co\.nz|co\.in)$/;
   const hostIs = (host, domain) => host === domain || host.endsWith('.' + domain);
+  function publicHostname(value) {
+    if (typeof value !== 'string' || value.length > 254) return '';
+    const host = value.toLowerCase().replace(/\.$/, '');
+    const labels = host.split('.');
+    if (host.length > 253 || labels.length < 2 || !/^(?:[a-z]{2,63}|xn--[a-z0-9-]+)$/.test(labels[labels.length - 1]) ||
+        !labels.every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)) ||
+        /\.(?:local|internal|localhost|lan|home|localdomain|arpa|onion|intranet|test|example|invalid)$/.test(host) ||
+        hostIs(host, 'reviewremoval.ca') || host === new URL(window.location.href).hostname.toLowerCase()) return '';
+    return host;
+  }
+  let website = '';
+  try {
+    const ref = new URL(document.referrer);
+    if (['http:', 'https:'].includes(ref.protocol) && !ref.username && !ref.password) website = publicHostname(ref.hostname);
+  } catch (_) { /* The browser may omit the referring website. */ }
   function detect() {
     try {
       const url = new URL(window.location.href);
@@ -33,8 +48,7 @@ const leadTrafficSource = (() => {
       const referrer = new URL(document.referrer);
       if (!['http:', 'https:'].includes(referrer.protocol)) return 'unknown';
       const host = referrer.hostname.toLowerCase();
-      const ownHosts = ['reviewremoval.ca', 'www.reviewremoval.ca'];
-      if (referrer.origin === url.origin || (ownHosts.includes(host) && ownHosts.includes(url.hostname))) return 'internal';
+      if (referrer.origin === url.origin || (hostIs(host, 'reviewremoval.ca') && hostIs(url.hostname, 'reviewremoval.ca'))) return 'internal';
       if (hostIs(host, 'googleadservices.com') || hostIs(host, 'googleads.g.doubleclick.net')) return 'paid_google';
       if (googleHosts.test(host)) return 'organic_google';
       if (hostIs(host, 'bing.com')) return 'organic_bing';
@@ -43,6 +57,8 @@ const leadTrafficSource = (() => {
     } catch (_) { return 'unknown'; }
   }
   const entry = detect();
+  // A campaign tag can be ambiguous even when a browser supplied a real referral.
+  const hasEntry = sources.includes(entry) || (entry === 'unknown' && Boolean(website));
   let active = null;
   function allowed(source, consent) {
     return source.startsWith('paid_') ? consent.advertisingConsent === true : consent.analyticsConsent === true;
@@ -51,35 +67,38 @@ const leadTrafficSource = (() => {
     active = null;
     try { window.sessionStorage.removeItem(storageKey); } catch (_) { /* Storage is optional. */ }
   }
+  const unknown = { source: 'unknown', website: '' };
   function get() {
     let consent;
     try { consent = window.ReviewRemovalMeasurement?.status(); } catch (_) { /* Fail closed for measurement, not the form. */ }
-    if (window.navigator?.globalPrivacyControl === true) { clear(); return 'unknown'; }
+    if (window.navigator?.globalPrivacyControl === true) { clear(); return unknown; }
     const now = Date.now();
     // A source hint attached to a deliberate enquiry is separate from Google
     // tracking. Before a choice, use only this page's context, without storage.
     // Explicit opt-outs still use the existing purpose checks below.
     if (consent?.choiceRecorded === false) {
       clear();
-      return sources.includes(entry) && now < enteredAt + lifetime ? entry : 'unknown';
+      return hasEntry && now < enteredAt + lifetime ? { source: entry, website } : unknown;
     }
-    if (!consent || (!consent.analyticsConsent && !consent.advertisingConsent)) { clear(); return 'unknown'; }
-    if (sources.includes(entry)) {
-      if (!allowed(entry, consent) || now >= enteredAt + lifetime) { clear(); return 'unknown'; }
-      active = { source: entry, expires: enteredAt + lifetime };
+    if (!consent || (!consent.analyticsConsent && !consent.advertisingConsent)) { clear(); return unknown; }
+    if (hasEntry) {
+      if (!allowed(entry, consent) || now >= enteredAt + lifetime) { clear(); return unknown; }
+      active = { source: entry, website, expires: enteredAt + lifetime };
       try { window.sessionStorage.setItem(storageKey, JSON.stringify(active)); } catch (_) { /* Current-page attribution still works. */ }
     } else if (entry === 'internal' || entry === 'direct') {
       if (!active) {
         try { active = JSON.parse(window.sessionStorage.getItem(storageKey)); } catch (_) { /* No stored source. */ }
       }
-      if (!active || !sources.includes(active.source) || !allowed(active.source, consent) ||
+      const validStoredSource = active && (sources.includes(active.source) ||
+        (active.source === 'unknown' && publicHostname(active.website)));
+      if (!validStoredSource || !allowed(active.source, consent) ||
           !Number.isFinite(active.expires) || active.expires <= now || active.expires > now + lifetime) {
-        clear(); return 'unknown';
+        clear(); return unknown;
       }
-    } else { clear(); return 'unknown'; }
-    return active.source;
+    } else { clear(); return unknown; }
+    return { source: active.source, website: publicHostname(active.website) };
   }
-  // Keep only a short-lived enum across this tab's navigation, after consent.
+  // Carry the category and its matching website together, only after consent.
   get();
   window.addEventListener('pagehide', get);
   window.addEventListener('storage', event => { if (event.key === 'reviewremoval.measurement.v1') get(); });
@@ -461,11 +480,13 @@ form?.addEventListener('submit', async event => {
   const payload = new FormData(form);
   if (TURNSTILE_PAUSED) payload.delete('cf-turnstile-response');
   else payload.set('cf-turnstile-response', verificationToken);
-  const trafficSource = leadTrafficSource.get();
+  const { source: trafficSource, website } = leadTrafficSource.get();
   payload.set('traffic_source', trafficSource);
+  payload.set('referring_website', website);
   window.SubmissionTerms?.prepare(payload);
-  // Older handlers already save/email Reason, even if they ignore traffic_source.
-  payload.set('reason', '[Traffic Source: ' + leadTrafficSource.label(trafficSource) + ']\n' + String(payload.get('reason') || ''));
+  // Current and older endpoints save this source prefix in the sheet's Reason column.
+  payload.set('reason', '[Traffic Source: ' + leadTrafficSource.label(trafficSource) + ']\n' +
+    '[Referring website: ' + (website || 'Not provided') + ']\n' + String(payload.get('reason') || ''));
   payload.set('contact_detail', String(payload.get('email_address') || ''));
   payload.set('review_count', String(clamp(payload.get('review_count'))));
   const count = Number(payload.get('review_count'));

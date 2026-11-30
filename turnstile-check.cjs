@@ -12,8 +12,8 @@ const source = fs.readFileSync(path.join(root, 'google-apps-script.gs'), 'utf8')
 const protectedEndpoint = 'https://script.google.com/macros/s/AKfycbzK_hATDZaXApgEUITdZ1kgF6VirBLCpcK1q3tmiFoWhG2AZpy_B6uOy5CFjTejVo8T/exec';
 const sharedEndpoint = 'https://script.google.com/macros/s/AKfycby4mQu0BJFu8Jmbw_zZPzrBb9TF_YRw4j0Ayu3PFvwgicSN5vtzynX0ASet2utzxtlnMw/exec';
 const formScripts = {
-    'index.html': 'script.js?v=20261127-homepage-fixes',
-    'suppression-avis-google.html': 'script.js?v=20261127-homepage-fixes'
+    'index.html': 'script.js?v=20261130-referring-website',
+    'suppression-avis-google.html': 'script.js?v=20261130-referring-website'
 };
 const formPages = Object.keys(formScripts);
 const frontend = fs.readFileSync(path.join(root, 'script.js'), 'utf8');
@@ -220,7 +220,7 @@ for (const [traffic_source, label] of [
 ]) {
     const attributed=backend();assert.equal(attributed.post({...payload,traffic_source}).result,'success');
     assert.equal(attributed.calls.rows[0].length,13);assert.equal(attributed.calls.rows[0][12],label);
-    assert.ok(attributed.calls.mailBodies[0].includes('Traffic Source: '+label+'\n'));cases++;
+    assert.ok(!attributed.calls.mailBodies[0].includes('Traffic Source:'));cases++;
 }
 assert.equal(app.calls.mail, 1);
 {
@@ -235,7 +235,9 @@ assert.equal(app.calls.mail, 1);
     assert.equal(clean.book.audit().hidden, true);
     assert.ok(clean.book.audit().rows[0][5].includes(record), 'Keep the full record in the separate audit tab');
     const body = clean.calls.mailBodies[0];assert.ok(!body.includes('[Submission acknowledgement]'));assert.ok(!body.includes('Client-device time:'));
-    for (const value of ['Keep customer notes.', 'Keep trailing details.', 'Traffic Source: Organic - Google']) {
+    assert.ok(clean.calls.rows[0][11].includes('Traffic Source: Organic - Google'));
+    assert.ok(!body.includes('Traffic Source:'));
+    for (const value of ['Keep customer notes.', 'Keep trailing details.']) {
         assert.ok(body.includes(value), value); assert.ok(clean.calls.rows[0][11].includes(value), value);
     }
     cases++;
