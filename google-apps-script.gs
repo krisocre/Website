@@ -209,6 +209,26 @@ function doPost(e) {
     writeLock.waitLock(5000);
     try {
       sheet.appendRow(row);
+      if (typeof queueCrmLead_ === 'function') {
+        try {
+          SpreadsheetApp.flush();
+          queueCrmLead_(sheet, sheet.getLastRow(), 'reviewremoval', {
+            requestRef: 'RR-' + Utilities.getUuid(),
+            name: fullName,
+            businessName: businessName,
+            email: email === 'N/A' ? contactInfo : email,
+            phone: data.phone_number || data.phone || (/^(WhatsApp|Phone Call|SMS)$/i.test(contactMethod) ? contactInfo : ''),
+            pricingPlan: data.selected_plan,
+            businessProfile: data.business_url,
+            reviewCount: data.review_count || data.reviews_to_remove || data.review_quantity,
+            reviewLinks: data.review_links,
+            context: enquiryContext(data.reason),
+            source: trafficSource || 'ReviewRemoval website'
+          }, timestamp);
+        } catch (_) {
+          console.error('ReviewRemoval lead saved; CRM delivery could not be queued.');
+        }
+      }
       if (hasAcknowledgement) {
         try {
           SpreadsheetApp.flush();
@@ -254,6 +274,17 @@ function doPost(e) {
       error: String(error)
     })).setMimeType(ContentService.MimeType.JSON);
   }
+}
+
+// Install an owner-run time-driven trigger for this function after webhook setup.
+function retryCrmLeadForwarding() {
+  var properties = PropertiesService.getScriptProperties();
+  var spreadsheetId = properties.getProperty('SPREADSHEET_ID');
+  var sheetName = properties.getProperty('SHEET_NAME');
+  if (!spreadsheetId || !sheetName) throw new Error('The form storage is not configured.');
+  var sheet = SpreadsheetApp.openById(spreadsheetId).getSheetByName(sheetName);
+  if (!sheet) throw new Error('The configured submissions tab was not found.');
+  return drainCrmLeads_(sheet, 'reviewremoval');
 }
 
 // Client-detected attribution is a descriptive hint, not verified ad billing data.
