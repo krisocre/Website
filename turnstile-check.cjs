@@ -211,16 +211,16 @@ const app = backend();
 assert.equal(app.post(payload).result, 'success');
 assert.equal(app.calls.rows.length, 1);
 assert.equal(app.calls.rows[0][12], 'Direct / unknown', 'Older clients keep submitting without attribution');
-for (const [traffic_source, label] of [
-    ['paid_google','Paid - Google Ads'], ['paid_chatgpt','Paid - ChatGPT Ads'], ['paid_other','Paid - Other campaign'],
-    ['organic_google','Organic - Google'], ['organic_bing','Organic - Bing'],
-    ['organic_other','Organic - Other search'], ['referral','Referral / other'],
-    ['=HYPERLINK("private")','Direct / unknown'], ['__proto__','Direct / unknown'],
-    [{source:'paid_google'},'Direct / unknown']
+for (const [traffic_source, label, paid] of [
+    ['paid_google','Paid - Google Ads','Yes (Google Ads)'], ['paid_chatgpt','Paid - ChatGPT Ads','Yes (ChatGPT Ads)'],
+    ['paid_other','Paid - Other campaign','Yes (Other campaign)'], ['organic_google','Organic - Google','No (Google organic)'],
+    ['organic_bing','Organic - Bing','No (Bing organic)'], ['organic_other','Organic - Other search','No (Other organic search)'],
+    ['referral','Referral / other','Unknown (Referral)'], ['=HYPERLINK("private")','Direct / unknown','Unknown'],
+    ['__proto__','Direct / unknown','Unknown'], [{source:'paid_google'},'Direct / unknown','Unknown']
 ]) {
     const attributed=backend();assert.equal(attributed.post({...payload,traffic_source}).result,'success');
     assert.equal(attributed.calls.rows[0].length,13);assert.equal(attributed.calls.rows[0][12],label);
-    assert.ok(!attributed.calls.mailBodies[0].includes('Traffic Source:'));cases++;
+    assert.ok(attributed.calls.mailBodies[0].endsWith('Paid: '+paid));cases++;
 }
 assert.equal(app.calls.mail, 1);
 {
@@ -238,7 +238,7 @@ assert.equal(app.calls.mail, 1);
     assert.ok(clean.calls.rows[0][11].includes('Traffic Source: Organic - Google'));
     assert.ok(!body.includes('Traffic Source:'));
     for (const value of ['Keep customer notes.', 'Keep trailing details.']) {
-        assert.ok(body.includes(value), value); assert.ok(clean.calls.rows[0][11].includes(value), value);
+        assert.ok(!body.includes(value), value); assert.ok(clean.calls.rows[0][11].includes(value), value);
     }
     cases++;
 }

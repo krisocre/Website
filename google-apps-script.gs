@@ -112,22 +112,29 @@ function cleanExistingAcknowledgements() { return processExistingAcknowledgement
 
 function enquiryLinks(data) {
   var links = [];
-  [data.business_url, data.review_links].forEach(function (field) {
-    String(field || '').split(/\r?\n/).forEach(function (line) {
-      line = line.trim();
-      // Older forms also accept several links on one line, or a free-text location.
-      var entries = /^https?:\/\//i.test(line) ? line.split(/[,;]?[ \t]+(?=https?:\/\/)/i) : [line];
+  var webLink = /^(?:https?:\/\/)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})(?::\d{1,5})?(?:[/?#][^\s<>"']*)?$/i;
+  var googleReviewLink = /^(?:https?:\/\/)?(?:(?:share\.google|maps\.app\.goo\.gl|g\.page|goo\.gl\/maps)\/|(?:(?:www\.)?google\.(?:ca|com|co\.uk)\/(?:maps|local\/reviews)|maps\.google\.(?:ca|com|co\.uk))(?:[/?#]|$))/i;
+  function collect(value, fromComment) {
+    String(value || '').split(/\r?\n/).forEach(function (line) {
+      var wholeLine = line.trim().replace(/^<(.+)>$/, '$1');
+      var standalone = webLink.test(wholeLine);
+      var entries = standalone ? [wholeLine] : wholeLine.split(/\s+/);
       entries.forEach(function (entry) {
-        if (entry && entry !== 'N/A' && links.indexOf(entry) === -1) links.push(entry);
+        var link = standalone ? entry : entry.replace(/^[('"<\[«]+/, '').replace(/[.,;:!?)'"\]>»]+$/, '');
+        if (fromComment && !standalone && !googleReviewLink.test(link)) return;
+        if (webLink.test(link) && links.indexOf(link) === -1) links.push(link);
       });
     });
-  });
+  }
+  collect(data.business_url, false);
+  collect(data.review_links, false);
+  collect(enquiryContext(data.reason), true);
   return links;
 }
 
 function enquiryContext(reason) {
   // The website prepends attribution to Reason and appends the acknowledgement.
-  // Remove generated lines in the email only, retaining the customer's own wording.
+  // Keep customer text separate from generated tracking and acknowledgement lines.
   var raw = String(reason || '').trim();
   var parts = submissionAcknowledgements(raw);
   var text = parts.text.trim();
@@ -246,16 +253,18 @@ function doPost(e) {
     if (ownerEmail) {
       try {
         var subject = 'ReviewRemoval enquiry – ' + businessName.replace(/[\r\n]+/g, ' ').trim().slice(0, 180);
-        var lines = ['Name: ' + fullName, 'Business name: ' + businessName, 'Email: ' + email.trim()];
         var links = enquiryLinks(data);
-        var context = enquiryContext(data.reason).split(/\r?\n/).filter(function (line) {
-          var link = line.trim();
-          if (!/^(?:https?:\/\/|www\.)\S+$/i.test(link)) return true;
-          if (links.indexOf(link) === -1) links.push(link);
-          return false;
-        }).join('\n').trim();
-        if (links.length) lines.push('', 'Links:', links.join('\n'));
-        if (context) lines.push('', 'Extra context:', context);
+        var replyEmail = [data.email_address, data.email, data.contact_detail].map(function (value) { return String(value || '').trim(); }).find(Boolean);
+        var count = [data.review_count, data.reviews_to_remove, data.review_quantity].map(function (value) { return String(value || '').trim(); }).find(Boolean);
+        var lines = [
+          'Website: ReviewRemoval.ca',
+          'Name: ' + fullName.replace(/\s+/g, ' ').trim(),
+          'Business: ' + businessName.replace(/\s+/g, ' ').trim(),
+          'Email: ' + replyEmail,
+          'Links: ' + (links.length ? links.join('\n') : 'Not provided'),
+          'Reviews requested: ' + Number(count),
+          'Paid: ' + enquiryPaidStatus(data, trafficSource)
+        ];
         MailApp.sendEmail(ownerEmail, subject, lines.join('\n'));
         notificationSent = true;
       } catch (mailError) {
@@ -289,14 +298,31 @@ function retryCrmLeadForwarding() {
 
 // Client-detected attribution is a descriptive hint, not verified ad billing data.
 // The dedicated Traffic Source column uses only these fixed labels.
-function reviewRemovalTrafficSource(value) {
-  var labels = {
+var REVIEW_REMOVAL_TRAFFIC_LABELS = {
     paid_google: 'Paid - Google Ads', paid_chatgpt: 'Paid - ChatGPT Ads', paid_other: 'Paid - Other campaign',
     organic_google: 'Organic - Google', organic_bing: 'Organic - Bing',
     organic_other: 'Organic - Other search', referral: 'Referral / other'
-  };
-  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(labels, value)
-    ? labels[value] : 'Direct / unknown';
+};
+function reviewRemovalTrafficSource(value) {
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(REVIEW_REMOVAL_TRAFFIC_LABELS, value)
+    ? REVIEW_REMOVAL_TRAFFIC_LABELS[value] : 'Direct / unknown';
+}
+
+function enquiryPaidStatus(data, source) {
+  // Older forms only included these lines at the very start of Reason.
+  var prefix = /^\[Traffic Source: ([^\]\r\n]{1,60})\](?:\r?\n\[Referring website: ([^\]\r\n]{1,254})\])?(?:\r?\n|$)/.exec(String(data.reason || ''));
+  var knownPrefix = prefix && (prefix[1] === 'Direct / unknown' || Object.values(REVIEW_REMOVAL_TRAFFIC_LABELS).includes(prefix[1]));
+  if (!data.traffic_source && knownPrefix) source = prefix[1];
+  var host = data.referring_website;
+  if (host == null && knownPrefix && source === prefix[1]) host = prefix[2];
+  host = typeof host === 'string' ? host.trim().toLowerCase().replace(/\.$/, '') : '';
+  var publicHost = host.length <= 253 && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$/.test(host) &&
+    !/(?:^|\.)reviewremoval\.ca$|\.(?:local|internal|localhost|lan|home|localdomain|arpa|onion|intranet|test|example|invalid)$/.test(host);
+  var status = 'Unknown';
+  if (source.startsWith('Paid - ')) status = 'Yes (' + source.slice(7) + ')';
+  else if (source.startsWith('Organic - ')) status = 'No (' + (source === 'Organic - Other search' ? 'Other organic search' : source.slice(10) + ' organic') + ')';
+  else if (source === 'Referral / other') status = 'Unknown (Referral)';
+  return status + (publicHost ? ' · ' + host : '');
 }
 
 function verifyTurnstile(token) {

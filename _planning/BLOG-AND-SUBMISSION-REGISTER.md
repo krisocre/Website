@@ -180,6 +180,25 @@ Ten guides published 30 November 2026. Three are on Blogger and seven are on the
 | 10 | 2026-11-30 | Evidence Briefing | [Google combined reviews for a pharmacy and clinic at the same address](https://reviewremoval-evidence-briefing.piledmotor16.chatgpt.site/articles/shared-address-pharmacy-clinic-google-profile-merge/) | HTTP 200, editorial byline, illustration and source links verified |
 
 
+### 2 December 2026 province guides
+
+Ten original articles were prepared, one for each Canadian province. Subjects were chosen from the language of public search results and Google’s help topics, including review extortion, suspected fake engagement, review appeals, conflicts of interest, personal information, and old reviews after an ownership change. No search-volume figures are claimed.
+
+All ten articles are live, five on Blogger and five in the Evidence Briefing. Each public page returned HTTP 200 and displays its topic-specific illustration, primary Google citations and an in-article ReviewRemoval.ca link. The Québec guide links to the French service page. Publication cost was **CA$0**.
+
+| Province | Platform | Verified public article | Editorial source |
+| --- | --- | --- | --- |
+| Alberta | Blogger | [Is a Google review fake if an Alberta business has no invoice for it?](https://reviewremovals.blogspot.com/2026/12/is-google-review-fake-if-alberta.html) | [Source draft](offsite-provinces-2026-12-02/alberta-fake-google-review-evidence.md) |
+| British Columbia | Evidence Briefing | [What counts as evidence of Google review bombing in British Columbia?](https://reviewremoval-evidence-briefing.piledmotor16.chatgpt.site/articles/british-columbia-off-topic-google-reviews/) | [Source draft](offsite-provinces-2026-12-02/british-columbia-off-topic-google-reviews.md) |
+| Manitoba | Evidence Briefing | [Can a Manitoba business remove a Google review that shows a worker’s private phone number?](https://reviewremoval-evidence-briefing.piledmotor16.chatgpt.site/articles/manitoba-google-review-personal-information/) | [Source draft](offsite-provinces-2026-12-02/manitoba-google-review-personal-information.md) |
+| New Brunswick | Evidence Briefing | [How to report Google reviews from a competitor in New Brunswick](https://reviewremoval-evidence-briefing.piledmotor16.chatgpt.site/articles/new-brunswick-avis-google-conflit-interets/) | [Source draft](offsite-provinces-2026-12-02/new-brunswick-avis-google-conflit-interets.md) |
+| Newfoundland and Labrador | Blogger | [Can you remove old Google reviews after buying a Newfoundland and Labrador business?](https://reviewremovals.blogspot.com/2026/12/can-you-remove-old-google-reviews-after.html) | [Source draft](offsite-provinces-2026-12-02/newfoundland-labrador-google-reviews-new-owner.md) |
+| Nova Scotia | Blogger | [How Nova Scotia restaurants can document Google review extortion](https://reviewremovals.blogspot.com/2026/12/how-nova-scotia-restaurants-can.html) | [Source draft](offsite-provinces-2026-12-02/nova-scotia-review-extortion.md) |
+| Ontario | Blogger | [How an Ontario dental clinic can appeal a Google review about the wrong office](https://reviewremovals.blogspot.com/2026/12/how-ontario-dental-clinic-can-appeal.html) | [Source draft](offsite-provinces-2026-12-02/ontario-google-review-appeal-dental.md) |
+| Prince Edward Island | Blogger | [Can a Prince Edward Island business remove a one-star Google review with no comment?](https://reviewremovals.blogspot.com/2026/12/can-prince-edward-island-business.html) | [Source draft](offsite-provinces-2026-12-02/prince-edward-island-rating-only-google-review.md) |
+| Québec | Evidence Briefing | [Comment faire supprimer un avis Google hors sujet au Québec](https://reviewremoval-evidence-briefing.piledmotor16.chatgpt.site/articles/quebec-supprimer-avis-google-hors-sujet/) | [Source draft](offsite-provinces-2026-12-02/quebec-supprimer-avis-google-hors-sujet.md) |
+| Saskatchewan | Evidence Briefing | [Can a Saskatchewan business report a supplier’s Google review for conflict of interest?](https://reviewremoval-evidence-briefing.piledmotor16.chatgpt.site/articles/saskatchewan-conflict-of-interest-google-review/) | [Source draft](offsite-provinces-2026-12-02/saskatchewan-conflict-of-interest-google-review.md) |
+
 ## Paid placements for review
 
 Audience fit matters most for qualified Canadian enquiries. BC Hotel Association has a documented newsletter rate for hotel operators. Dental Feat is the closest match for dental owners and has a quote request pending. Other figures depend on format, publisher terms and current audience evidence.

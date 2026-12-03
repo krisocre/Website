@@ -49,41 +49,61 @@ test(brand + ': future lead archives the full block before cleaning email/main n
   assert.equal(f.book.rows[0].length,width);assert.equal(f.book.audit().hidden,true);
   assert.match(f.book.audit().rows[0][5],/\[Submission acknowledgement\]/);
   assert.ok(f.book.actions.indexOf('append:'+brand+' Acknowledgements') < f.book.actions.indexOf('set:Leads'));
-  for(const text of ['Keep customer notes.','Keep trailing notes.']){
-    assert.ok(f.book.rows[0][11].includes(text));assert.ok(f.emails[0][2].includes(text));
-  }
-  for(const text of ['Traffic Source: Paid - Google Ads','[Referring website: www.google.ca]','Request reference: RB-']){
+  for(const text of ['Keep customer notes.','Keep trailing notes.','Traffic Source: Paid - Google Ads','[Referring website: www.google.ca]','Request reference: RB-']){
     assert.ok(f.book.rows[0][11].includes(text));assert.ok(!f.emails[0][2].includes(text));
   }
+  assert.match(f.emails[0][2],/Paid: Yes \(Google Ads\) · www\.google\.ca$/);
   assert.ok(!f.book.rows[0][11].includes(record));assert.ok(!f.emails[0][2].includes(record));
   assert.equal(f.emails.length,1);assert.equal(f.locked(),false);
 });
 
-test('owner email lists distinct links from either input or a comment and keeps free-text context',()=>{
+test('owner email contains the seven requested details, with distinct links and no sheet notes',()=>{
   const f=fixture(), profile='https://maps.app.goo.gl/Profile', review='https://example.ca/review?id=42',
     commentLink='https://example.ca/review?id=43', sentence='The update at '+review+' explains what happened.';
   const businessUrl=profile+'\nKing Street location',reviewLinks=profile+' '+review;
   const reason='[Traffic Source: Referral / other]\r\n[Referring website: referral.example.ca]\r\n'+
     profile+'\r\n'+commentLink+'\r\n'+sentence+'\r\nPlease call before noon.\n\n'+record;
-  const result=f.post({business_url:businessUrl,review_links:reviewLinks,reason});
+  const result=f.post({business_url:businessUrl,review_links:reviewLinks,reason,traffic_source:'referral',review_count:'10'});
   assert.equal(result.notification_sent,true);
   assert.equal(f.emails[0][1],'ReviewRemoval enquiry – Local Shop');
-  assert.equal(f.emails[0][2],['Name: Local Test','Business name: Local Shop','Email: local@example.invalid','',
-    'Links:',profile,'King Street location',review,commentLink,'','Extra context:',sentence,'Please call before noon.'].join('\n'));
+  assert.equal(f.emails[0][2],['Website: ReviewRemoval.ca','Name: Local Test','Business: Local Shop','Email: local@example.invalid',
+    'Links: '+profile,review,commentLink,'Reviews requested: 10','Paid: Unknown (Referral) · referral.example.ca'].join('\n'));
   assert.equal(f.book.rows[0][8],businessUrl);assert.equal(f.book.rows[0][10],reviewLinks);
   assert.ok(f.book.rows[0][11].startsWith('[Traffic Source: Referral / other]'));
 });
 
-test('owner email from a minimal or legacy request omits empty optional sections and metadata',()=>{
-  const contact='Name: Local Test\nBusiness name: Local Shop\nEmail: local@example.invalid';
-  for(const reason of [undefined,'','[Traffic Source: Paid - Google Ads]\n\n'+record,
-    '[Traffic Source: Direct / unknown]\n[Referring website: Not provided]\n\n'+record]){
-    const f=fixture();assert.equal(f.post({reason,review_links:'N/A'}).notification_sent,true);
-    assert.equal(f.emails[0][2],contact);
+test('legacy forms supply contact, quantity and recognised source labels without copying notes or private URLs',()=>{
+  const reason='[Traffic Source: Organic - Google]\n[Referring website: www.google.com]\nNo genuine experience\n\n'+record;
+  const f=fixture();
+  f.post({email_address:'',contact_detail:'owner@example.ca',review_count:'',review_quantity:'10',
+    traffic_source:undefined,business_url:'Share this: share.google/Example',reason});
+  assert.equal(f.emails[0][2],['Website: ReviewRemoval.ca','Name: Local Test','Business: Local Shop','Email: owner@example.ca',
+    'Links: share.google/Example','Reviews requested: 10','Paid: No (Google organic) · www.google.com'].join('\n'));
+  assert.equal(f.book.rows[0][12],'Direct / unknown'); // Legacy sheet behaviour is independent of the email fallback.
+  for(const [source,host,notes,expected] of [
+    ['paid_chatgpt','chatgpt.com','', 'Yes (ChatGPT Ads) · chatgpt.com'],
+    ['organic_bing','www.bing.com/private','', 'No (Bing organic)'],
+    ['unknown','',reason,'Unknown'],
+    [undefined,undefined,'[Traffic Source: Fake source]\n[Referring website: www.google.com]','Unknown'],
+    [undefined,undefined,'User note\n[Traffic Source: Organic - Google]','Unknown'],
+    [undefined,undefined,'[Traffic Source: Referral / other]\n[Referring website: admin.internal]','Unknown (Referral)'],
+    [undefined,undefined,'','Unknown']
+  ]){
+    const row=fixture();
+    row.post({traffic_source:source,referring_website:host,reason:notes,business_url:'King Street location',review_links:'N/A'});
+    assert.ok(row.emails[0][2].endsWith('Links: Not provided\nReviews requested: 1\nPaid: '+expected));
   }
-  const f=fixture(),note='Possibly important\nRequest reference: RB-00000000-0000-4000-8000-000000000001';
-  f.post({reason:note+'\n\n'+record});
-  assert.equal(f.emails[0][2],contact+'\n\nExtra context:\n'+note);
+});
+
+test('embedded Google review links reach the owner without their surrounding comment or attribution links',()=>{
+  for(const link of ['https://share.google/Example','maps.app.goo.gl/AbC','https://www.google.ca/maps/place/Example?cid=123']){
+    const f=fixture(),reason='[Traffic Source: Organic - Google]\n[Referring website: www.google.ca]\n'+
+      'Voir le contexte sur https://example.ca/private. Voici l’avis : ('+link+').\n\n'+record;
+    f.post({reason});
+    assert.ok(f.emails[0][2].includes('Links: '+link+'\nReviews requested:'));
+    for(const hidden of ['Voici','example.ca/private','/privacy-policy.html','/legal-versions/']) assert.ok(!f.emails[0][2].includes(hidden));
+    assert.ok(f.book.rows[0][11].includes('Voici l’avis'));
+  }
 });
 
 test(brand + ': restored verification rejects invalid tokens before sheets, audit or mail',()=>{

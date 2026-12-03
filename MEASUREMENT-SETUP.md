@@ -2,7 +2,7 @@
 
 ## Referring websites on lead records — November 30, 2026
 
-The private lead attribution record pairs the existing channel with the external referring hostname when available. Its consent and expiry follow the existing channel rules. The source and hostname appear in the lead sheet's Reason column. The current owner email contains the contact details, submitted links and customer comments. Analytics events exclude the hostname. See FORM-SETUP.md for deployment and missing-source behaviour.
+The private lead attribution record pairs the existing channel with the external referring hostname when available. Its consent and expiry follow the existing channel rules. The source and hostname appear in the lead sheet's Reason column. The owner email summarises paid status and includes the observed hostname when available. Analytics events exclude the hostname. See FORM-SETUP.md for deployment and missing-source behaviour.
 
 ## Cookie prompt restored — November 22, 2026
 

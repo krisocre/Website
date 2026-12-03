@@ -2,7 +2,7 @@
 
 ## Owner notification email
 
-The email includes name, business name, and email. Submitted links appear once in the Links section. Extra context contains the customer's comment when supplied. The Google Sheet retains the full lead, including pricing, review count and referral attribution.
+Each owner email identifies ReviewRemoval.ca and lists the name, business, email, submitted links, number of reviews requested and paid status. The Paid line can read `No (Google organic) · www.google.com`. A known campaign gives `Yes`, and a direct or referral visit with no reliable paid indicator gives `Unknown`. The referring hostname appears only when available. Pricing, comments and administrative details remain in the full lead record in the sheet.
 
 To activate this format, copy [google-apps-script.gs](google-apps-script.gs) into `Code.gs` in the existing separate ReviewRemoval project. Choose **Deploy → Manage deployments → Edit → New version → Deploy** for its current web app. Keep the same URL, Script Properties and sheet headers. The older dated release notes below describe the previous email format.
 
