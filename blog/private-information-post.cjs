@@ -58,6 +58,6 @@ module.exports = {
 
     <h2 id="professional-help">When is a professional assessment useful?</h2>
     <p>You might want a second opinion if a review mixes a genuine complaint with sensitive details, or if you have one appeal left and need to explain why the information is private. ReviewRemoval’s initial assessment is free for Canadian businesses. Share the public link and the type of detail involved. No Google password is needed.</p>
-    <p>If you choose paid help after the assessment, the fee is CAD $50 upfront per review you approve plus CAD $125 for each review successfully removed. We can prepare the policy explanation and follow up within the agreed scope. <a href="../google-review-removal-cost-canada.html">See pricing and a worked example</a>.</p>
+    <p>If you choose paid help after the assessment, the fee is CAD $25 upfront per review you approve plus CAD $150 for each review successfully removed. We can prepare the policy explanation and follow up within the agreed scope. <a href="../google-review-removal-cost-canada.html">See pricing and a worked example</a>.</p>
   `
 };

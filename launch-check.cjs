@@ -47,13 +47,14 @@ try {
     if (result.status !== 0) throw new Error(result.stderr || result.stdout);
   }
   const privacyRelease = '2026-11-30';
+  const termsRelease = '2026-12-05';
   const oldPolicy = 'legal-versions/policies-2026-10-27.json';
-  const policyPath = `legal-versions/policies-${privacyRelease}.json`;
+  const policyPath = `legal-versions/policies-${termsRelease}.json`;
   const publishedPrivacy = fs.readFileSync(path.join(tempRoot, 'privacy-policy.html'), 'utf8');
   const snapshot = JSON.parse(fs.readFileSync(path.join(tempRoot, policyPath), 'utf8'));
   const internalDetails = /Google (?:Sheets|Apps Script|Ads)|Cloudflare|Microsoft Clarity|\b(?:AW-\d+|GTM-[A-Z0-9]+)\b|https?:\/\/[^"<\s]+(?:myadcenter|partner-sites)/i;
   if (internalDetails.test(publishedPrivacy) || internalDetails.test(JSON.stringify(snapshot.privacy))) throw new Error('The privacy policy exposes implementation details');
-  if (snapshot.termsVersion !== '2026-10-27' || snapshot.privacyVersion !== privacyRelease) throw new Error('The policy snapshot must identify both versions');
+  if (snapshot.termsVersion !== termsRelease || snapshot.privacyVersion !== privacyRelease) throw new Error('The policy snapshot must identify both versions');
   if (!fs.readFileSync(path.join(workspace, '_config.yml'), 'utf8').split(/\r?\n/).some(line => line.trim() === `- ${oldPolicy}`)) throw new Error('The historical policy snapshot is still configured for publication');
   for (const relative of pages) {
     const html = fs.readFileSync(path.join(tempRoot, relative), 'utf8');

@@ -109,7 +109,7 @@ for (const relative of pages) {
   if (isFrench) {
     schemaTag = `\n  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [
       { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: decodeEntities(title), description: decodeEntities(description), inLanguage: 'fr-CA', dateModified: '2026-11-24', isPartOf: { '@id': `${origin}/#website` }, mainEntity: { '@id': `${canonical}#service` } },
-      { '@type': 'Service', '@id': `${canonical}#service`, url: canonical, name: 'Service de suppression d’avis Google au Canada', serviceType: 'Aide au signalement et au retrait d’avis Google', description: decodeEntities(description), areaServed: { '@type': 'Country', name: 'Canada' }, provider: { '@type': 'Organization', '@id': `${origin}/#organization`, name: 'ReviewRemoval', url: `${origin}/` }, offers: { '@type': 'Offer', price: '50', priceCurrency: 'CAD', url: `${canonical}#pricing`, description: '50 $ CA au départ par avis. 125 $ CA de plus par avis retiré.' } }
+      { '@type': 'Service', '@id': `${canonical}#service`, url: canonical, name: 'Service de suppression d’avis Google au Canada', serviceType: 'Aide au signalement et au retrait d’avis Google', description: decodeEntities(description), areaServed: { '@type': 'Country', name: 'Canada' }, provider: { '@type': 'Organization', '@id': `${origin}/#organization`, name: 'ReviewRemoval', url: `${origin}/` }, offers: { '@type': 'Offer', price: '25', priceCurrency: 'CAD', url: `${canonical}#pricing`, description: '25 $ CA au départ par avis. 150 $ CA de plus par avis retiré.' } }
     ] }).replaceAll('<', '\\u003c')}</script>`;
   }
   if (relative === 'google-review-case-tracker.html') {
@@ -131,11 +131,11 @@ for (const relative of pages) {
       areaServed: { '@type': 'Country', name: 'Canada' },
       provider: { '@id': `${origin}/#organization`, '@type': 'Organization', name: 'ReviewRemoval', url: origin }
     };
-    if (!isCanada) service.offers = { '@type':'Offer',price:'50',priceCurrency:'CAD',eligibleRegion:'CA',url:`${canonical}#pricing`,description:'CAD $50 upfront per review, plus CAD $125 for each successfully removed review. Taxes and written terms confirmed before paid work.' };
+    if (!isCanada) service.offers = { '@type':'Offer',price:'25',priceCurrency:'CAD',eligibleRegion:'CA',url:`${canonical}#pricing`,description:'CAD $25 upfront per review, plus CAD $150 for each successfully removed review. Taxes and written terms confirmed before paid work.' };
     if (relative === 'index.html') {
       service.name = 'Google review removal service in Canada';
-      service.offers = { '@type': 'Offer', price: '50', priceCurrency: 'CAD', eligibleRegion: 'CA',
-        description: 'CAD $50 upfront per review, plus CAD $125 for each review successfully removed. Applicable taxes and written terms confirmed before payment.', url: `${origin}/#pricing` };
+      service.offers = { '@type': 'Offer', price: '25', priceCurrency: 'CAD', eligibleRegion: 'CA',
+        description: 'CAD $25 upfront per review, plus CAD $150 for each review successfully removed. Applicable taxes and written terms confirmed before payment.', url: `${origin}/#pricing` };
     }
     const schema = relative === 'index.html'
       ? { '@context': 'https://schema.org', '@graph': [

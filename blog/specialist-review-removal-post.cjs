@@ -1,6 +1,6 @@
 const { reviewVisuals } = require('./industry-review-visuals-post.cjs');
 const published = '2026-11-28';
-const fee = 'For approved work, ReviewRemoval charges <strong>CAD $50 upfront per review</strong> and <strong>CAD $125 per successful removal</strong>, before applicable taxes.';
+const fee = 'For approved work, ReviewRemoval charges <strong>CAD $25 upfront per review</strong> and <strong>CAD $150 per successful removal</strong>, before applicable taxes.';
 const pricing = '<a href="../google-review-removal-cost-canada.html">See what the fees cover</a>';
 
 function formatValue(value, format) {
@@ -107,15 +107,15 @@ const posts = [
         "3 removed"
       ],
       "values": [
-        150,
-        275,
-        400,
+        75,
+        225,
+        375,
         525
       ],
       "format": "dollar",
       "axis": "Total service fees (CAD)",
-      "caption": "Three approved reviews cost CAD $150 upfront. Each review that is successfully removed adds CAD $125. The bars show possible fee totals.",
-      "alt": "For three approved reviews, total fees are $150 with none removed, $275 with one removed, $400 with two removed and $525 with three removed.",
+      "caption": "Three approved reviews cost CAD $75 upfront. Each review that is successfully removed adds CAD $150. The bars show possible fee totals.",
+      "alt": "For three approved reviews, total fees are $75 with none removed, $225 with one removed, $375 with two removed and $525 with three removed.",
       "tableHeads": [
         "Outcome",
         "Service fees before tax"

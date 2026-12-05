@@ -44,6 +44,28 @@ function fixture(options = {}) {
     post:overrides=>JSON.parse(api.doPost({parameter:{...payload,'cf-turnstile-response':'LOCAL_TOKEN_'+tokens++,...overrides}}).text)};
 }
 
+test(brand + ': saved lead attempts CRM after releasing the lock and can be retried safely', () => {
+  const f = fixture();
+  const requestId = 'RR-00000000-0000-4000-8000-000000000002';
+  const calls = [];
+  f.api.queueCrmLead_ = (sheet, row, brandId, lead) => {
+    assert.equal(f.locked(), true);
+    assert.equal(f.book.rows.length, 1);
+    calls.push(['queue', row, brandId, lead.requestRef]);
+  };
+  f.api.forwardQueuedCrmLead_ = (sheet, row, brandId, reference) => {
+    assert.equal(f.locked(), false);
+    calls.push(['forward', row, brandId, reference]);
+    throw new Error('Synthetic CRM unavailable');
+  };
+  assert.equal(f.post({ request_id: requestId }).result, 'success');
+  assert.equal(f.post({ request_id: requestId }).result, 'success');
+  assert.deepEqual(calls, [['queue', 2, 'reviewremoval', requestId], ['forward', 2, 'reviewremoval', requestId]]);
+  assert.equal(f.book.rows.length, 1);
+  assert.equal(f.emails.length, 1);
+  assert.ok(f.book.rows[0][11].includes('Request reference: ' + requestId));
+});
+
 test(brand + ': future lead archives the full block before cleaning email/main notes; original columns remain',()=>{
   const f=fixture(),result=f.post();assert.equal(result.result,'success');assert.equal(result.acknowledgement_archived,true);
   assert.equal(f.book.rows[0].length,width);assert.equal(f.book.audit().hidden,true);

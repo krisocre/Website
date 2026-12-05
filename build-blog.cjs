@@ -98,7 +98,7 @@ const articles = [
       <p class="lede">ReviewRemoval assesses the review, explains the next step and confirms the price before you decide to go ahead.</p>
       <p>Updated <time data-updated datetime="2026-11-24">November 24, 2026</time>.</p>
       <h2 id="service">Hiring ReviewRemoval</h2>
-      <h3>How much does ReviewRemoval charge?</h3><p>The assessment is free. Approved work costs <strong>CAD $50 upfront per review</strong> plus <strong>CAD $125 for each review successfully removed</strong>. See the <a href="../google-review-removal-cost-canada.html">ReviewRemoval pricing guide</a> for totals when only some reviews are removed.</p>
+      <h3>How much does ReviewRemoval charge?</h3><p>The assessment is free. Approved work costs <strong>CAD $25 upfront per review</strong> plus <strong>CAD $150 for each review successfully removed</strong>. See the <a href="../google-review-removal-cost-canada.html">ReviewRemoval pricing guide</a> for totals when only some reviews are removed.</p>
       <h3>When does paid work begin?</h3><p>We explain which reviews are included, the reporting and follow-through we can handle and the fees in writing. Paid work begins after you approve. See <a href="../google-review-removal-process.html">how ReviewRemoval handles a case</a>.</p>
       <h3>What should I include in my request?</h3><p>Start with your business details and the number of reviews. Add the public link or wording, the location and a short note if available. Your Google password stays private.</p>
       <h3>Can ReviewRemoval help with a review I already reported?</h3><p>Yes. Share the most recent report status or decision if you have it. We’ll check what was already submitted and explain the available next step.</p>

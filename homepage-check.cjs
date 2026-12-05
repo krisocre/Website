@@ -137,6 +137,9 @@ const server=http.createServer((req,res)=>{
   const rejectCookies=await page.$('#measurement-preferences:not([hidden]) [data-choice="reject"]');
   if(rejectCookies)await rejectCookies.click();
   assert.equal(await page.$eval('.calculator [data-qty-step="-1"]',e=>e.disabled),true);
+  assert.equal(await page.$eval('#pricing .eyebrow',e=>e.textContent.trim()),'Christmas special');
+  assert.equal(await page.$eval('body',body=>(body.innerText.match(/Christmas special/gi)??[]).length),1);
+  assert.deepEqual(await page.$$eval('.calculator [data-quote]',quotes=>quotes.map(quote=>quote.textContent)),['$25','$150','$175']);
   await page.click('.calculator [data-review-count="5"]');
   assert.equal(await page.$eval('.calculator [aria-pressed="true"]',e=>e.dataset.reviewCount),'5');
   assert.equal(await page.$eval('#formQuantity',e=>e.value),'5');
@@ -151,6 +154,8 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.$eval('.calculator [data-quote="total"]',e=>e.textContent),'$2,100');
   await page.focus('.calculator [data-review-count="3"]');await page.keyboard.press('Enter');
   assert.equal(await page.$eval('#formQuantity',e=>e.value),'3');
+  assert.deepEqual(await page.$$eval('[data-quote="start"]',e=>e.map(n=>n.textContent)),['$75','$75']);
+  assert.deepEqual(await page.$$eval('[data-quote="success"]',e=>e.map(n=>n.textContent)),['$450','$450']);
   assert.deepEqual(await page.$$eval('[data-quote="total"]',e=>e.map(n=>n.textContent)),['$525','$525']);
   await page.$eval('#formQuantity',e=>{e.value='0';e.dispatchEvent(new Event('change',{bubbles:true}));});
   assert.equal(await page.$eval('#priceQuantity',e=>e.value),'1');
@@ -176,8 +181,9 @@ const server=http.createServer((req,res)=>{
   await page.waitForSelector('#submission-success:not([hidden])');
   const attempts=await page.evaluate(()=>window.__attempts);assert.equal(attempts.length,2);
   const sent=new URLSearchParams(attempts[1].body);assert.equal(sent.get('review_count'),'3');assert.equal(sent.get('contact_detail'),'test@example.com');
-  assert.equal(sent.get('review_links'),null);assert.match(sent.get('reason'),/Documented test concern https:\/\/example\.com\/specific-review/);assert.match(sent.get('reason'),/\[Submission acknowledgement\]/);assert.equal(sent.get('terms_version'),'2026-10-27');
-  assert.match(sent.get('selected_plan'),/\$150 upfront/);assert.match(sent.get('selected_plan'),/\$525 if all removed/);
+  assert.equal(sent.get('review_links'),null);assert.match(sent.get('reason'),/Documented test concern https:\/\/example\.com\/specific-review/);assert.match(sent.get('reason'),/\[Submission acknowledgement\]/);assert.equal(sent.get('terms_version'),'2026-12-05');
+  assert.match(sent.get('selected_plan'),/\$75 upfront/);assert.match(sent.get('selected_plan'),/\$150 per successful removal/);
+  assert.match(sent.get('selected_plan'),/\$525 if all removed/);
   await page.goto(base,{waitUntil:'load'});
   await completeSecurityCheck(page);
   await page.evaluate(()=>{
@@ -192,6 +198,7 @@ const server=http.createServer((req,res)=>{
     englishLink: document.querySelector('.site-language').getAttribute('href')
   }));
   assert.deepEqual(frenchHome, {language:'fr-CA', overflow:false, englishLink:'/'});
+  assert.deepEqual(await page.$$eval('.calculator [data-quote]',quotes=>quotes.map(quote=>quote.textContent.replace(/\s+/g,' '))),['25 $','150 $','175 $']);
   await checkMobileMenu(page);
   await completeSecurityCheck(page);
   await page.evaluate(() => {

@@ -60,6 +60,6 @@ module.exports = {
     ${evidencePanel('Keep the public review link and the date it appeared.', 'Identify a verifiable detail about the service or location.', 'Keep patient names, appointment records and clinical details within the practice.')}
     <h2 id="manage">Hand the reporting work to ReviewRemoval</h2>
     <p>Start by sending the public Business Profile or review link and a short note about the policy concern. We’ll assess the case for free, identify useful evidence and tell you which reviews we can take on. Keep patient names, appointment records and clinical details inside your practice.</p>
-    <p>Once you approve a written scope, we prepare the report and manage the agreed follow-up, including an appeal where applicable. The fee is <strong>CAD $50 upfront per approved review</strong> plus <strong>CAD $125 for each successful removal</strong>. Google decides whether each review comes down. <a href="../google-review-removal-cost-canada.html">See Canadian pricing and examples</a>.</p>
+    <p>Once you approve a written scope, we prepare the report and manage the agreed follow-up, including an appeal where applicable. The fee is <strong>CAD $25 upfront per approved review</strong> plus <strong>CAD $150 for each successful removal</strong>. Google decides whether each review comes down. <a href="../google-review-removal-cost-canada.html">See Canadian pricing and examples</a>.</p>
   `
 };

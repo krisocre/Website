@@ -57,7 +57,7 @@ function archiveAcknowledgementRow(spreadsheet, leadSheet, rowNumber, brand, exp
     if (previous) {
       if (String(audit.getRange(previous.getRow(), 6).getValue()) !== record) throw new Error('The audit record does not match.');
     } else {
-      var reference = original.match(/Request reference:\s*(RB-[a-z0-9-]{10,60})/i);
+      var reference = original.match(/Request reference:\s*((?:RB|RR)-[a-z0-9-]{10,60})\s*$/i);
       audit.appendRow([id, new Date(), leadSheet.getName(), rowNumber, reference ? reference[1] : '', record].map(function (value) {
         return typeof value === 'string' && /^[=+\-@]/.test(value) ? "'" + value : value;
       }));
@@ -189,6 +189,14 @@ function doPost(e) {
     var reviewLinks = data.review_links || 'N/A';
     var reason = data.reason && data.reason.trim() ? data.reason.trim() : 'None Provided';
     var trafficSource = reviewRemovalTrafficSource(data.traffic_source);
+    var suppliedRef = String(data.request_id || '').trim();
+    var refPattern = /^RR-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+    var retryRef = refPattern.test(suppliedRef) ? 'RR-' + suppliedRef.slice(3).toLowerCase() : '';
+    var crmReference = retryRef || (typeof queueCrmLead_ === 'function' ? 'RR-' + Utilities.getUuid() : '');
+    var refLine = crmReference ? 'Request reference: ' + crmReference : '';
+    if (refLine) {
+      reason = reason.replace(/^Request reference: RR-[a-z0-9-]{10,60}[ \t]*\r?$/gim, '').trim() + '\n\n' + refLine;
+    }
 
     // Prevent submitted text from being interpreted as a formula in Sheets.
     function sheetText(value) {
@@ -212,15 +220,23 @@ function doPost(e) {
       trafficSource
     ];
     var hasAcknowledgement = submissionAcknowledgements(reason).records.length > 0;
+    var crmRow;
     var acknowledgementArchived = true, writeLock = LockService.getScriptLock();
     writeLock.waitLock(5000);
     try {
+      var lastRow = sheet.getLastRow();
+      if (retryRef && lastRow > 1 && sheet.getRange(2, 12, lastRow - 1, 1).createTextFinder(refLine)
+          .matchCase(true).useRegularExpression(false).findNext()) {
+        return ContentService.createTextOutput(JSON.stringify({ result: 'success', request_id: retryRef }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
       sheet.appendRow(row);
       if (typeof queueCrmLead_ === 'function') {
         try {
           SpreadsheetApp.flush();
-          queueCrmLead_(sheet, sheet.getLastRow(), 'reviewremoval', {
-            requestRef: 'RR-' + Utilities.getUuid(),
+          var savedRow = sheet.getLastRow();
+          queueCrmLead_(sheet, savedRow, 'reviewremoval', {
+            requestRef: crmReference,
             name: fullName,
             businessName: businessName,
             email: email === 'N/A' ? contactInfo : email,
@@ -232,6 +248,7 @@ function doPost(e) {
             context: enquiryContext(data.reason),
             source: trafficSource || 'ReviewRemoval website'
           }, timestamp);
+          crmRow = savedRow;
         } catch (_) {
           console.error('ReviewRemoval lead saved; CRM delivery could not be queued.');
         }
@@ -246,6 +263,11 @@ function doPost(e) {
         }
       }
     } finally { if (writeLock) writeLock.releaseLock(); }
+
+    if (crmRow && typeof forwardQueuedCrmLead_ === 'function') {
+      try { forwardQueuedCrmLead_(sheet, crmRow, 'reviewremoval', crmReference); }
+      catch (_) { console.error('ReviewRemoval lead saved; CRM delivery is pending.'); }
+    }
 
     var ownerEmail = PropertiesService.getScriptProperties().getProperty('NOTIFICATION_EMAIL') ||
       Session.getEffectiveUser().getEmail();
@@ -274,6 +296,7 @@ function doPost(e) {
 
     return ContentService.createTextOutput(JSON.stringify({
       result: 'success',
+      request_id: crmReference || undefined,
       notification_sent: notificationSent,
       acknowledgement_archived: acknowledgementArchived
     })).setMimeType(ContentService.MimeType.JSON);

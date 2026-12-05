@@ -1,7 +1,7 @@
 const { reviewVisuals } = require('./industry-review-visuals-post.cjs');
 const policy = 'https://support.google.com/contributionpolicy/answer/7400114?hl=en';
 const appeals = 'https://support.google.com/business/answer/4596773?hl=en';
-const fees = '<strong>CAD $50 upfront per approved review</strong> plus <strong>CAD $125 for each successful removal</strong>, before applicable taxes';
+const fees = '<strong>CAD $25 upfront per approved review</strong> plus <strong>CAD $150 for each successful removal</strong>, before applicable taxes';
 
 module.exports = [
   {

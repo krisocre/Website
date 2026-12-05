@@ -226,6 +226,8 @@ const quantityPresets = [...document.querySelectorAll('[data-review-count]')];
 const platformName = document.body.dataset.platform || 'Google';
 const reviewNoun = document.body.dataset.reviewNoun || 'review';
 const reviewNounPlural = document.body.dataset.reviewNounPlural || 'reviews';
+const upfrontFee = 25;
+const successFee = 150;
 const quoteNumberFormat = frenchPage
   ? new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 })
   : new Intl.NumberFormat('en-CA');
@@ -243,13 +245,16 @@ function updateQuote(value, editingInput) {
   quantitySteps.forEach(button => { button.disabled = count === (Number(button.dataset.qtyStep) < 0 ? 1 : 50); });
   quantityPresets.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.reviewCount) === count)));
   document.querySelectorAll('[data-count]').forEach(node => { node.textContent = String(count); });
-  document.querySelectorAll('[data-quote="start"]').forEach(node => { node.textContent = dollars(count * 50); });
-  document.querySelectorAll('[data-quote="success"]').forEach(node => { node.textContent = dollars(count * 125); });
-  document.querySelectorAll('[data-quote="total"]').forEach(node => { node.textContent = dollars(count * 175); });
+  const upfront = count * upfrontFee;
+  const success = count * successFee;
+  const total = upfront + success;
+  document.querySelectorAll('[data-quote="start"]').forEach(node => { node.textContent = dollars(upfront); });
+  document.querySelectorAll('[data-quote="success"]').forEach(node => { node.textContent = dollars(success); });
+  document.querySelectorAll('[data-quote="total"]').forEach(node => { node.textContent = dollars(total); });
   const label = document.querySelector('[data-review-label]');
   if (label) label.textContent = `${count} ${pageText(count === 1 ? reviewNoun : reviewNounPlural, 'avis')}`;
   const plan = document.querySelector('#selectedPlan');
-  if (plan) plan.value = `ReviewRemoval - ${platformName} Review Removal - ${count} ${count === 1 ? reviewNoun : reviewNounPlural} - CAD $${count * 50} upfront + CAD $125 per successful removal (CAD $${count * 175} if all removed)`;
+  if (plan) plan.value = `ReviewRemoval - ${platformName} Review Removal - ${count} ${count === 1 ? reviewNoun : reviewNounPlural} - CAD $${upfront} upfront + CAD $${successFee} per successful removal (CAD $${total} if all removed)`;
 }
 
 quantityInputs.forEach(input => {
