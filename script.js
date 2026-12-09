@@ -524,12 +524,13 @@ form?.addEventListener('submit', async event => {
       (result.result === 'error' && /failed to send email:\s*no recipient/i.test(result.error || ''));
     if (result.result !== 'success' && !notificationFailed) throw new Error('unconfirmed');
 
-    document.querySelector('#success-copy').textContent = notificationFailed
-      ? pageText(`Your request for ${count} ${count === 1 ? reviewNoun : reviewNounPlural} was saved, but the notification email was not sent.`, `Votre demande pour ${count} avis a été enregistrée. Le courriel de notification n’a pas pu être envoyé.`)
-      : pageText(`We have your review details and the quote for ${count} ${count === 1 ? reviewNoun : reviewNounPlural}. We'll contact you at the email you provided with the next step.`, `Nous avons reçu les renseignements concernant vos ${count} avis. Nous vous indiquerons la prochaine étape par courriel.`);
-    document.querySelector('#success-note').textContent = notificationFailed
-      ? pageText('Please keep a copy of your details and follow up with us if needed.', 'Gardez une copie de vos renseignements pour pouvoir faire un suivi au besoin.')
-      : '';
+    if (notificationFailed) {
+      document.querySelector('#success-copy').textContent = pageText(`Your request for ${count} ${count === 1 ? reviewNoun : reviewNounPlural} was saved, but the notification email was not sent.`, `Votre demande pour ${count} avis a été enregistrée. Le courriel de notification n’a pas pu être envoyé.`);
+      document.querySelector('#success-note').textContent = pageText('Please keep a copy of your details and follow up with us if needed.', 'Gardez une copie de vos renseignements pour pouvoir faire un suivi au besoin.');
+    } else {
+      const submittedReviews = successPanel.querySelector('[data-submitted-reviews]');
+      if (submittedReviews) submittedReviews.textContent = `${count} ${pageText(count === 1 ? reviewNoun : reviewNounPlural, 'avis')}`;
+    }
     form.hidden = true;
     successPanel.hidden = false;
     successPanel.focus();

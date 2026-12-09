@@ -51,6 +51,8 @@ const server=http.createServer((req,res)=>{
   t=await open();await consent(t.page,true,false);await t.page.waitForSelector('#reviewremoval-tag-manager');
   assert.equal(t.loads.length,1);assert.ok(t.loads[0].includes('/gtm.js?id=GTM-NJ2W494M'));
   await submit(t.page);let data=await layer(t.page);assert.equal(data.filter(e=>e.event==='reviewremoval_generate_lead').length,1);assert.equal(data.filter(e=>e[0]==='event'&&e[1]==='conversion').length,0);
+  assert.match(await t.page.$eval('#success-copy',node=>node.textContent),/email from us within 12 hours/);
+  assert.match(await t.page.$eval('#success-note',node=>node.textContent),/spam or junk folder/);
   assert.equal(data.filter(e=>e.event==='gtm.js').length,1);assert.ok(!JSON.stringify(data).includes('PRIVATE_'));
   await t.page.click('.measurement-settings');await choose(t.page,'reject');
   assert.equal(await t.page.evaluate(()=>window['ga-disable-G-9LFJWP87F0']),true);
@@ -68,7 +70,8 @@ const server=http.createServer((req,res)=>{
   t=await open('',false,frenchPath);
   assert.equal(await t.page.$eval('#measurement-preferences',panel=>panel.lang),'fr-CA');
   await choose(t.page,'accept');await t.page.waitForSelector('#reviewremoval-google-tag');await submit(t.page);
-  assert.match(await t.page.$eval('#success-copy',node=>node.textContent),/prochaine étape par courriel/);
+  assert.match(await t.page.$eval('#success-copy',node=>node.textContent),/par courriel dans les 12 heures/);
+  assert.match(await t.page.$eval('#success-note',node=>node.textContent),/courriels indésirables/);
   data=await layer(t.page);
   assert.equal(data.filter(e=>e.event==='reviewremoval_generate_lead' && e.page_path===frenchPath).length,1);
   assert.equal(data.filter(e=>e[1]==='conversion' && e[2].send_to==='AW-18449308865/EVurCIn11LQdEMG5qN1E').length,1);
