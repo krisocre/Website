@@ -9,6 +9,8 @@ The directory lives at `/blog/index.html`. Each core resource belongs to one sub
 3. Give the article’s diagram two short labels that explain a decision or comparison. For a new resource, pick a unique slug and search intent. Check existing titles before assigning a topic.
 4. Keep the original publication date of a revised article. Record a substantive update date in the resource. Update a directory date when the directory changes. Refresh the search snippet in `descriptions.cjs` when an abbreviated answer would lose context.
 
+When a sentence points to a specific next step, link the relevant words with Markdown link syntax in the section body. Use a local HTML page (and an existing fragment where useful) or the homepage. Select three to five distinct companion resources in related.cjs. The sidebar uses their current catalogue titles. Keep commercial links in passages that help a business decide what to submit or whether to commission work.
+
 ## Building and checking
 
 Run from the repository root with Node and Python with Pillow.

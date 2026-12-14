@@ -22,9 +22,10 @@ if (!fs.readFileSync(path.join(root,'measurement-config.js'),'utf8').includes("g
 
 if (new Set(pages).size !== pages.length) errors.push('Sitemap URLs must be unique');
 const htmlFiles = [...fs.readdirSync(root).filter(name => name.endsWith('.html')),
-  ...fs.readdirSync(path.join(root, 'blog')).filter(name => name.endsWith('.html')).map(name => `blog/${name}`)];
+  ...fs.readdirSync(path.join(root, 'blog')).filter(name => name.endsWith('.html')).map(name => `blog/${name}`), 'blog/data/index.html'];
 const indexableFiles = htmlFiles.filter(name => !/name="robots" content="noindex/.test(fs.readFileSync(path.join(root, name), 'utf8')));
-const sitemapFiles = pages.map(url => url === `${origin}/` ? 'index.html' : url.slice(origin.length + 1));
+const pageFile = pathname => pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : '');
+const sitemapFiles = pages.map(url => pageFile(new URL(url).pathname));
 for (const name of indexableFiles) if (!sitemapFiles.includes(name)) errors.push(`${name}: indexable page missing from sitemap`);
 for (const name of sitemapFiles) if (!indexableFiles.includes(name)) errors.push(`${name}: sitemap includes a missing or non-indexable page`);
 if (fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim() !== 'reviewremoval.ca') errors.push('CNAME does not match the canonical host');
@@ -36,7 +37,7 @@ for(const match of notFoundHtml.matchAll(/\b(?:href|src)="([^"]+)"/g))if(!/^(?:\
 
 for (const url of pages) {
   if (!url.startsWith(`${origin}/`)) { errors.push(`Wrong sitemap host: ${url}`); continue; }
-  const relative = url === `${origin}/` ? 'index.html' : url.slice(origin.length + 1);
+  const relative = pageFile(new URL(url).pathname);
   const file = path.join(root, relative);
   if (!fs.existsSync(file)) { errors.push(`Missing sitemap target: ${relative}`); continue; }
   const html = fs.readFileSync(file, 'utf8');
@@ -87,7 +88,7 @@ for (const url of pages) {
     const favicon = fs.readFileSync(path.join(root, 'favicon.svg'), 'utf8');
     if (!html.includes('rel="icon" href="favicon.svg"') || !/viewBox="0 0 (\d+) \1"/.test(favicon)) errors.push('index.html: expected a square SVG favicon');
   }
-  if (relative.startsWith('blog/') && relative !== 'blog/index.html' &&
+  if (relative.startsWith('blog/') && !relative.endsWith('/index.html') &&
       (!schemas.some(schema => schema['@type'] === 'BlogPosting') || !schemas.some(schema => schema['@type'] === 'BreadcrumbList'))) {
     errors.push(`${relative}: missing article or breadcrumb schema`);
   }
@@ -103,7 +104,7 @@ for (const url of pages) {
         if (/^(?:https?:|mailto:|tel:|data:|blob:)/.test(link)) continue;
         const hash = link.split('#')[1];
         const targetUrl=new URL(link,url);
-        const targetFile=path.join(root,decodeURIComponent(targetUrl.pathname).replace(/^\//,'')||'index.html');
+        const targetFile=path.join(root,pageFile(decodeURIComponent(targetUrl.pathname)));
         if (!fs.existsSync(targetFile)) { errors.push(`${relative}: missing internal target ${link}`); continue; }
         if (hash && targetFile.endsWith('.html') && !fs.readFileSync(targetFile, 'utf8').includes(`id="${hash}"`)) errors.push(`${relative}: missing anchor ${link}`);
       }

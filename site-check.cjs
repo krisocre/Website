@@ -7,7 +7,8 @@ const root = __dirname;
 const previewRoot=path.resolve(root,process.env.SITE_CHECK_PREVIEWS||'.seo-private/site-check');
 fs.mkdirSync(previewRoot,{recursive:true});
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname.slice(1) || 'index.html');
+const pageFile = pathname => pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : '');
+const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => pageFile(new URL(match[1]).pathname));
 const errors = [];
 const titles = new Set();
 for (const name of pages) {
@@ -52,7 +53,7 @@ for (const name of ['google-moderation-2019-2025.png', 'canadian-sme-online-acti
       for (const link of links) {
         const target = link.split('#')[0];
         const linkUrl=new URL(link,`https://reviewremoval.ca/${name}`);
-        const resolved=path.join(root,linkUrl.pathname.replace(/^\//,'')||'index.html');
+        const resolved=path.join(root,pageFile(linkUrl.pathname));
         if (target && !fs.existsSync(resolved)) errors.push(`${name}: broken link ${link}`);
         const hash = link.split('#')[1];
         if (hash && fs.existsSync(resolved)) {

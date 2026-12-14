@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {groups,supplements,newEntries} = require('./catalogue.cjs');
+const relatedArticles = require('./related.cjs');
 const root=path.resolve(__dirname,'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const hub=read('blog/index.html');
@@ -35,6 +36,11 @@ for(const e of newEntries){
   assert.ok(e.sections.length>=2 && e.sources.length>=1,e.slug);
   for(const [label,url] of e.sources){assert.ok(label.length>3);assert.equal(new URL(url).protocol,'https:');}
   const html=read(e.file);
+  const sidebar=html.match(/<aside class="kc-next">([\s\S]*?)<hr>/)[1];
+  const readingLinks=[...sidebar.matchAll(/<a href="([^"]+)"/g)].map(match=>match[1]);
+  assert.deepEqual(readingLinks, [...relatedArticles[e.slug], 'index.html#'+e.group], e.slug+' reading choices');
+  const body=html.match(/<article class="article-body">([\s\S]*?)<\/article>/)[1];
+  assert.ok(!/\]\([^)]*(?:\.html|\/#)/.test(body),e.slug+' unrendered article link');
   const canonical=origin+'/'+e.file;
   assert.ok(feed.includes('<link>'+canonical+'</link>'),e.slug);
   assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)[1],canonical);

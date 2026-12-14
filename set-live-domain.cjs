@@ -16,6 +16,9 @@ if (parsed.protocol !== 'https:' || parsed.pathname !== '/' || parsed.search || 
 const origin = parsed.origin;
 const root = __dirname;
 const frenchHome = 'suppression-avis-google.html';
+const dataCatalogue = 'blog/data/index.html';
+const publicPath = file => file === 'index.html' || file === dataCatalogue ? file.slice(0, -'index.html'.length) : file;
+const isBlogPost = file => file.startsWith('blog/') && !file.endsWith('/index.html');
 const homeAlternates = { 'en-CA': `${origin}/`, 'fr-CA': `${origin}/${frenchHome}`, 'x-default': `${origin}/` };
 require('./build-editorial-page.cjs')();
 require('./build-legal-pages.cjs')(origin);
@@ -23,7 +26,7 @@ const industryArticles = new Map(require('./blog/industry-review-removal-post.cj
   .map(article => [`blog/${article.slug}.html`, article]));
 const pages = [
   'index.html', frenchHome, 'review-removal-canada.html', 'about.html', 'terms-of-service.html', 'privacy-policy.html', 'editorial-policy.html',
-  'blog/index.html', 'blog/google-review-moderation-2019-2025.html',
+  'blog/index.html', dataCatalogue, 'blog/google-review-moderation-2019-2025.html',
   'blog/canadian-tourism-google-reviews-2023.html', 'blog/review-removal-questions-answered.html', 'blog/review-report-evidence-checklist.html', 'blog/google-review-removal-rating-impact-study.html',
   ...require('./google-guides.cjs').map(guide => guide.file),
   'google-review-case-tracker.html',
@@ -73,7 +76,7 @@ for (const relative of pages) {
     ? html.replace(/href="\.\.\/index\.html([?#][^"]*)?"/g,(_,suffix)=>`href="/${suffix||''}"`)
     : html.replace(/href="(?:\.\/)?index\.html([?#][^"]*)?"/g,(_,suffix)=>`href="/${suffix||''}"`);
   const hasEditorialDisclosure = /\bclass="[^"]*\beditorial-disclosure\b/.test(html);
-  if (relative.startsWith('blog/') && relative !== 'blog/index.html' && !hasEditorialDisclosure) {
+  if (isBlogPost(relative) && !hasEditorialDisclosure) {
     html=html.replace('<article class="article-body">','<article class="article-body"><p class="editorial-disclosure">Published by ReviewRemoval. <a href="../editorial-policy.html#authorship" rel="author">Authorship, sources and correction standards</a>.</p>');
   }
   if (['about.html','blog/index.html'].includes(relative) && !hasEditorialDisclosure) {
@@ -84,13 +87,13 @@ for (const relative of pages) {
   if (!title || !description || !html.includes('</head>')) { console.error(`Missing metadata in ${relative}`); process.exit(1); }
   const heading = decodeEntities((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || title)
     .replace(/<br\b[^>]*>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
-  const canonical = `${origin}/${relative === 'index.html' ? '' : relative}`;
+  const canonical = `${origin}/${publicPath(relative)}`;
   const isFrench = relative === frenchHome;
   const alternateTags = relative === 'index.html' || isFrench
     ? Object.entries(homeAlternates).map(([language, url]) => `\n  <link rel="alternate" hreflang="${language}" href="${escapeAttr(url)}">`).join('')
     : '';
   const isGuide = require('./google-guides.cjs').some(guide => guide.file === relative);
-  const isArticle = (relative.startsWith('blog/') && relative !== 'blog/index.html') || isGuide;
+  const isArticle = isBlogPost(relative) || isGuide;
   const industryArticle = industryArticles.get(relative);
   const guideCover = relative.startsWith('blog/') ? reviewCover(path.basename(relative, '.html')) : undefined;
   const newCover = industryArticle?.cover || guideCover?.file;
@@ -105,6 +108,16 @@ for (const relative of pages) {
       dateModified:'2026-11-28',inLanguage:'en-CA',publisher:{'@id':origin+'/#organization'},
       mainEntity:{'@type':'ItemList',numberOfItems:items.length,itemListElement:items}};
     schemaTag = '\n  <script type="application/ld+json">'+JSON.stringify(collection).replaceAll('<','\\u003c')+'</script>';
+  }
+  if (relative === dataCatalogue) {
+    const collection = {'@context':'https://schema.org','@type':'CollectionPage',name:heading,url:canonical,
+      description:decodeEntities(description),inLanguage:'en-CA',publisher:{'@id':origin+'/#organization'}};
+    const breadcrumbs = {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
+      {'@type':'ListItem',position:1,name:'Home',item:origin+'/'},
+      {'@type':'ListItem',position:2,name:'Knowledge Centre',item:origin+'/blog/index.html'},
+      {'@type':'ListItem',position:3,name:heading,item:canonical}
+    ]};
+    schemaTag = [collection,breadcrumbs].map(item=>'\n  <script type="application/ld+json">'+JSON.stringify(item).replaceAll('<','\\u003c')+'</script>').join('');
   }
   if (isFrench) {
     schemaTag = `\n  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [
@@ -275,14 +288,14 @@ const sitemapEntries = pages.map(relative => {
   const guideCover = relative.startsWith('blog/') ? reviewCover(path.basename(relative, '.html')) : undefined;
   if (guideCover) imageFiles.unshift(guideCover.file);
   const images=imageFiles.map(file=>`<image:image><image:loc>${origin}/blog/assets/${file}</image:loc></image:image>`).join('');
-  return `  <url><loc>${escapeAttr(`${origin}/${relative === 'index.html' ? '' : relative}`)}</loc>${lastmod}${images}</url>`;
+  return `  <url><loc>${escapeAttr(`${origin}/${publicPath(relative)}`)}</loc>${lastmod}${images}</url>`;
 });
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemapEntries.join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(root, 'sitemap.xml'), sitemap, 'utf8');
 fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`, 'utf8');
 // Publish a crawlable feed of dated blog articles; regenerate it with the canonical domain.
 const xml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));
-const feedItems = pages.filter(name => name.startsWith('blog/') && name !== 'blog/index.html').map(name => {
+const feedItems = pages.filter(isBlogPost).map(name => {
   const html = fs.readFileSync(path.join(root,name),'utf8');
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match=>JSON.parse(match[1]));
   const article = schemas.find(schema=>schema['@type']==='BlogPosting');

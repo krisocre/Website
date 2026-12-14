@@ -17,7 +17,7 @@ module.exports = {
   serviceHref: '/#quote',
   serviceLabel: 'Request an assessment of this disclosure',
   serviceSummary: 'Send the public review link and a brief description of what it exposes. Leave out the private detail itself. We can assess the policy issue and explain any paid work before you decide.',
-  relatedSlugs: ['review-report-evidence-checklist', 'review-removal-questions-answered'],
+  relatedSlugs: ['minimal-review-evidence-file', 'pipeda-breach-review-screenshot', 'report-one-passage-in-mixed-google-review'],
   toc: [
     ['what-qualifies', 'Which details qualify?'],
     ['preserve', 'What to save privately'],
@@ -54,7 +54,7 @@ module.exports = {
 
     <h2 id="report">Report the disclosure and check the decision</h2>
     <p>While signed in to the account that manages your Google Business Profile, open the review, select <strong>Report</strong>, then choose the closest available reason and submit. You can also file the report and check its status in the <a href="https://support.google.com/business/workflow/9945796">Reviews Management Tool</a>.</p>
-    <p>If the decision is pending, save the date and return to the tool for the result. If Google finds no violation, check whether the tool offers a one-time appeal. Use it to explain the specific detail the first assessment may have missed. If an appeal is already escalated, check the associated email for the decision. <a href="https://support.google.com/business/answer/4596773?hl=en">Google’s official reporting and appeal instructions</a> · <a href="report-google-review-appeal.html">How to read a Google review appeal status</a>.</p>
+    <p>If the decision is pending, save the date and return to the tool for the result. If Google finds no violation, check <a href="write-a-one-time-google-review-appeal.html">whether the tool offers a one-time appeal</a>. Use it to explain the specific detail the first assessment may have missed. If an appeal is already escalated, check the associated email for the decision. <a href="https://support.google.com/business/answer/4596773?hl=en">Google’s official reporting and appeal instructions</a> · <a href="report-google-review-appeal.html">How to read a Google review appeal status</a>.</p>
 
     <h2 id="professional-help">When is a professional assessment useful?</h2>
     <p>You might want a second opinion if a review mixes a genuine complaint with sensitive details, or if you have one appeal left and need to explain why the information is private. ReviewRemoval’s initial assessment is free for Canadian businesses. Share the public link and the type of detail involved. No Google password is needed.</p>

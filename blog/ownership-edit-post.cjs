@@ -14,7 +14,7 @@ module.exports = [
     },
     serviceLabel: 'Assess an inherited Google review',
     serviceSummary: 'If one inherited review raises a specific policy concern, send its link and explain what you can verify. ReviewRemoval offers a free assessment for Canadian businesses.',
-    relatedSlugs: ['google-review-wrong-business-location', 'review-report-evidence-checklist'],
+    relatedSlugs: ['google-review-removal-during-ownership-handover', 'google-review-removal-relocation-old-address', 'google-reviews-missing-after-profile-merge'],
     toc: [
       ['same-business', 'Buying the same business'],
       ['rebrand', 'A rebrand or a new business?'],
@@ -48,7 +48,7 @@ module.exports = [
 
       <h2 id="old-review">When should you reply, and when should you report?</h2>
       <p>Imagine a customer wrote that the shop never called when their shoes were ready. If you have introduced a pickup notification, an appropriate reply could be: “We took over in September and now send a text when repairs are ready. Thank you for describing what happened.” Only mention an improvement you have actually made.</p>
-      <p>Now consider an old review showing a staff member’s private mobile number. The sale date adds little to the case. The useful facts are where the disclosure appears and how you know the number is private. You can report a specific policy concern through Google for free. <a href="google-review-shares-private-information.html">How to document a private disclosure</a> · <a href="https://support.google.com/business/answer/4596773?hl=en">Report a review to Google</a>.</p>
+      <p>Now consider an old review showing a staff member’s private mobile number. <a href="google-review-removal-during-ownership-handover.html">The sale date adds little to the case</a>. The useful facts are where the disclosure appears and how you know the number is private. You can report a specific policy concern through Google for free. <a href="google-review-shares-private-information.html">How to document a private disclosure</a> · <a href="https://support.google.com/business/answer/4596773?hl=en">Report a review to Google</a>.</p>
     `
   },
   {
@@ -66,7 +66,7 @@ module.exports = [
     },
     serviceLabel: 'Get an edited review assessed',
     serviceSummary: 'If an edit introduces a possible policy issue, send the public review link and identify the change in a sentence. Keep sensitive details out of the assessment request.',
-    relatedSlugs: ['google-review-shares-private-information', 'review-report-evidence-checklist'],
+    relatedSlugs: ['google-review-edited-during-appeal', 'verify-google-review-date-before-reporting', 'customer-wants-to-correct-google-review'],
     toc: [
       ['date', 'Why the review has a new date'],
       ['timeline', 'Keep a short timeline'],
@@ -95,7 +95,7 @@ module.exports = [
 
       <h2 id="report">What if the customer adds something reportable?</h2>
       <p>Suppose the customer attaches a photo of a collection slip that exposes another customer’s home address. The complaint about the late repair can be genuine while the photo introduces a separate privacy concern. Save the public link, the position of the image and a brief description of the disclosure. Keep the address out of your reply and any shared case notes. <a href="report-google-review-photo.html">How to report a photo attached to a Google review</a>.</p>
-      <p>If you have already reported the review, check the status of the existing case first. Preserve the date when you observed the changed content. If Google offers an appeal, explain which passage or photo is currently visible and why it matters. If your concern is solely that the customer lowered their rating, address the experience in your reply. <a href="report-google-review-appeal.html#status">Check a report’s status and appeal options</a>.</p>
+      <p>If you have already reported the review, check the status of the existing case first. <a href="google-review-edited-during-appeal.html">Preserve the date when you observed the changed content</a>. If Google offers an appeal, explain which passage or photo is currently visible and why it matters. If your concern is solely that the customer lowered their rating, address the experience in your reply. <a href="report-google-review-appeal.html#status">Check a report’s status and appeal options</a>.</p>
     `
   }
 ];

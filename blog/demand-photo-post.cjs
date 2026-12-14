@@ -14,7 +14,7 @@ module.exports = [
     },
     serviceLabel: 'Get a free assessment of the reviews',
     serviceSummary: 'Have several review links across Canadian locations? Share a public link and a brief account of the demand. We can help identify what belongs in the report. Keep the original messages for Google’s secure form.',
-    relatedSlugs: ['review-report-evidence-checklist', 'google-review-shares-private-information'],
+    relatedSlugs: ['chicago-restaurant-extortion-report', 'document-online-call-to-post-google-reviews', 'review-report-evidence-checklist'],
     toc: [
       ['which-report', 'Which report should I use?'],
       ['save', 'What to save before a message disappears'],
@@ -27,7 +27,7 @@ module.exports = [
       <h2 id="which-report">Which report fits what happened?</h2>
       <p><strong>You received a demand tied to removing reviews.</strong> Record what the sender asked for and which reviews they referred to. A message to a branch manager counts as evidence even if it arrived outside Google, such as by email or text. <a href="https://support.google.com/business/answer/16404809?hl=en">Read Google’s directions for affected merchants</a>.</p>
       <p><strong>Several low ratings appeared and nobody contacted you.</strong> The timing alone gives you no way to identify who arranged the posts. If you can document a policy concern, such as repeated text describing a service you have never offered, assess those reviews individually. <a href="../remove-fake-google-reviews.html">See how to document a suspected fake Google review</a>.</p>
-      <p><strong>A customer left a complaint and asked for a refund.</strong> Check what the customer actually requested. A billing dispute by itself does not establish a demand in exchange for changing a review. Handle the complaint through your ordinary service channel and keep the rating out of any refund terms.</p>
+      <p><strong>A customer left a complaint and asked for a refund.</strong> Check what the customer actually requested. <a href="google-review-contract-dispute-refund.html">A billing dispute by itself</a> does not establish a demand in exchange for changing a review. Handle the complaint through your ordinary service channel and keep the rating out of any refund terms.</p>
 
       <h2 id="save">What to save while you still have the message</h2>
       <ol>
@@ -61,7 +61,7 @@ module.exports = [
     },
     serviceLabel: 'Ask about a Google review',
     serviceSummary: 'If a photo is attached to a review and you’re unsure which part raises a policy issue, send the public review link for a free assessment. Describe the detail in words and keep sensitive images private.',
-    relatedSlugs: ['google-review-shares-private-information', 'review-report-evidence-checklist'],
+    relatedSlugs: ['report-google-maps-visitor-photo-update', 'inappropriate-photos-context', 'copyright-owner-review-photo'],
     toc: [
       ['find', 'Find where the image was posted'],
       ['report', 'Report a specific customer photo'],
@@ -74,7 +74,7 @@ module.exports = [
       <h2 id="find">Find where the image was posted</h2>
       <p><strong>Beside a rating.</strong> If the image sits under a customer’s stars and text, save the review link and note which image is involved. If the text describes an ordinary complaint, the image may be the only part you need to flag. If the wording itself raises a policy issue, use the report control on the review and identify that issue separately. <a href="https://support.google.com/business/answer/4596773?hl=en">Google’s review reporting instructions</a>.</p>
       <p><strong>In the listing’s photo gallery.</strong> Open the customer image itself. If another branch’s shopfront has turned up in your gallery, you can report the mismatch without hunting for a written review that may never have existed.</p>
-      <p><strong>In a visitor update.</strong> In the Maps app, a customer can post several photos with one update. To report the whole update, open your profile’s <strong>Updates</strong> section, choose <strong>By visitors</strong> then select <strong>More</strong> and <strong>Report</strong> on the update. To flag one image, find it in <strong>Photos</strong>. <a href="https://support.google.com/business/answer/9867764?hl=en">Google’s guide to visitor photo updates</a>.</p>
+      <p><strong>In a visitor update.</strong> In the Maps app, a customer can post several photos with one update. <a href="report-google-maps-visitor-photo-update.html">To report the whole update</a>, open your profile’s <strong>Updates</strong> section, choose <strong>By visitors</strong> then select <strong>More</strong> and <strong>Report</strong> on the update. To flag one image, find it in <strong>Photos</strong>. <a href="https://support.google.com/business/answer/9867764?hl=en">Google’s guide to visitor photo updates</a>.</p>
 
       <h2 id="report">How to report the photo in Search or Maps</h2>
       <ol>

@@ -19,7 +19,7 @@ module.exports = {
   serviceHref: '/#quote',
   serviceLabel: 'Request a free clinic assessment',
   serviceSummary: 'Send the public Google review or profile link and a short description of the concern. We’ll tell you what might qualify and what paid work would cover.',
-  relatedSlugs: ['review-report-evidence-checklist', 'google-review-removal-rating-impact-study', 'review-removal-questions-answered'],
+  relatedSlugs: ['practitioner-or-clinic-which-google-profile-to-review', 'ontario-physician-public-review-reply', 'google-review-removal-rating-impact-study'],
   toc: [
     ['shortlist', 'How patients compare clinics'],
     ['value', 'What extra bookings are worth'],
@@ -51,7 +51,7 @@ module.exports = {
     <h2 id="report">Which reviews are worth reporting?</h2>
     <p>Google removes reviews that violate its policies. Before you report one, save the public link, posting date and the detail that connects it to the policy. <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=en">Google Maps content policy</a> · <a href="https://support.google.com/business/answer/4596773?hl=en">Google’s reporting and appeal process</a>.</p>
     <ul>
-      <li><strong>Suspected fake engagement.</strong> A cluster of nearly identical posts appears after an unsolicited demand. Keep the relevant public URLs and the timing of the posts.</li>
+      <li><strong>Suspected fake engagement.</strong> A cluster of nearly identical posts appears after an <a href="google-review-extortion-demand.html">unsolicited demand</a>. Keep the relevant public URLs and the timing of the posts.</li>
       <li><strong>Off-topic content.</strong> The review is an advertisement or clearly describes an unrelated business. Preserve the specific wording that connects it to the other business.</li>
       <li><strong>Harassment or private information.</strong> A review threatens staff or shares private contact or health details. Document the concern securely and use the appropriate reporting route.</li>
     </ul>

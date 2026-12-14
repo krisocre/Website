@@ -15,7 +15,8 @@ const canonicalRef=(reference,base)=>{
 };
 const pages=urls.map(url=>{
  if(!url.startsWith(origin+'/'))throw Error('Sitemap points outside this site');
- const file=new URL(url).pathname==='/'?'index.html':new URL(url).pathname.slice(1);
+ const pathname=new URL(url).pathname;
+ const file=pathname.slice(1)+(pathname.endsWith('/')?'index.html':'');
  const html=fs.readFileSync(path.join(root,file),'utf8');
  const title=html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1];
  const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]||'';

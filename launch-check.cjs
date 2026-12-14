@@ -11,7 +11,7 @@ const caseGuides = require('./blog/case-guides-post.cjs');
 const pages = [
   ...require('./knowledge-src/catalogue.cjs').newEntries.map(entry=>entry.file),
   'index.html','suppression-avis-google.html','review-removal-canada.html','about.html','terms-of-service.html','privacy-policy.html','editorial-policy.html',
-  'blog/index.html','blog/google-review-moderation-2019-2025.html','blog/canadian-tourism-google-reviews-2023.html','blog/review-removal-questions-answered.html','blog/review-report-evidence-checklist.html', 'blog/google-review-removal-rating-impact-study.html',
+  'blog/index.html','blog/data/index.html','blog/google-review-moderation-2019-2025.html','blog/canadian-tourism-google-reviews-2023.html','blog/review-removal-questions-answered.html','blog/review-report-evidence-checklist.html', 'blog/google-review-removal-rating-impact-study.html',
   ...require('./google-guides.cjs').map(guide => guide.file),
   'google-review-case-tracker.html',
   'blog/google-review-removal-denominator-audit.html', 'blog/google-review-risk-score-denominator-study.html',
@@ -74,7 +74,7 @@ try {
     if (['about.html','blog/index.html'].includes(relative) && (html.match(/<section class="wrap editorial-disclosure">/g)||[]).length !== 1) throw new Error(`${relative}: research disclosure duplicated by rebuild`);
   }
   const feed = fs.readFileSync(path.join(tempRoot, 'feed.xml'), 'utf8');
-  const feedPages = pages.filter(name => name.startsWith('blog/') && name !== 'blog/index.html');
+  const feedPages = pages.filter(name => name.startsWith('blog/') && !name.endsWith('/index.html'));
   if ((feed.match(/<item>/g) || []).length !== feedPages.length || !feed.includes('href="https://example.com/feed.xml"')) throw new Error('Research RSS feed is missing items or its canonical self URL');
   for (const name of feedPages) if (!feed.includes(`<link>https://example.com/${name}</link>`)) throw new Error(`RSS canonical host was not updated: ${name}`);
   const html = fs.readFileSync(path.join(tempRoot, 'blog/google-review-moderation-2019-2025.html'), 'utf8');
@@ -96,6 +96,11 @@ try {
   const canadaArticleSchema = JSON.parse(canadaArticle.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1]);
   if (canadaArticleSchema.datePublished !== '2026-09-26' || !canadaArticleSchema.citation?.some(url => url.includes('ised-isde.canada.ca'))) throw new Error('Canadian research schema is incomplete');
   const sitemap = fs.readFileSync(path.join(tempRoot, 'sitemap.xml'), 'utf8');
+  const catalogue = fs.readFileSync(path.join(tempRoot, 'blog/data/index.html'), 'utf8');
+  if (!sitemap.includes('<loc>https://example.com/blog/data/</loc>') || !catalogue.includes('rel="canonical" href="https://example.com/blog/data/"')
+      || !catalogue.includes('"@type":"CollectionPage"') || feed.includes('<link>https://example.com/blog/data/</link>')) {
+    throw new Error('The research catalogue must retain its directory canonical and stay outside the dated article feed');
+  }
   for (const slug of [...Object.keys(visuals), ...caseGuides.articles.map(article => article.slug)]) {
     const entry = sitemap.split('\n').find(line => line.includes('/blog/' + slug + '.html</loc>'));
     const image = 'https://example.com/blog/assets/' + reviewCover(slug).file;

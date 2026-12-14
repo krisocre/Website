@@ -1,0 +1,42 @@
+﻿Requested URL,HTTP status after redirects,Final URL,Purpose
+http://reviewremoval.ca/,200,http://reviewremoval.ca/,Additional live check
+http://reviewremoval.ca/google-review-removal-cost-canada.html,200,http://reviewremoval.ca/google-review-removal-cost-canada.html,Additional live check
+http://www.reviewremoval.ca/,200,http://reviewremoval.ca/,Additional live check
+https://reviewremoval.ca/404.html,200,https://reviewremoval.ca/404.html,URL variant or control
+https://reviewremoval.ca/blog,200,https://reviewremoval.ca/blog/,URL variant or control
+https://reviewremoval.ca/blog/,200,https://reviewremoval.ca/blog/,URL variant or control
+https://reviewremoval.ca/blog/assets/google-notice-receipt-mix.png,200,https://reviewremoval.ca/blog/assets/google-notice-receipt-mix.png,Additional live check
+https://reviewremoval.ca/blog/data/,200,https://reviewremoval.ca/blog/data/,Additional live check
+https://reviewremoval.ca/blog/data/audit-google-notice-timing.py,200,https://reviewremoval.ca/blog/data/audit-google-notice-timing.py,Additional live check
+https://reviewremoval.ca/blog/data/google-text-coverage-analysis.py,200,https://reviewremoval.ca/blog/data/google-text-coverage-analysis.py,Additional live check
+https://reviewremoval.ca/blog/report-google-review-appeal,200,https://reviewremoval.ca/blog/report-google-review-appeal,URL variant or control
+https://reviewremoval.ca/blog/technical-audit-unlisted-example,404,https://reviewremoval.ca/blog/technical-audit-unlisted-example,Nonexistent test route
+https://reviewremoval.ca/blog/tripadvisor-fake-review-statistics-removal-rates.html,404,https://reviewremoval.ca/blog/tripadvisor-fake-review-statistics-removal-rates.html,Retired route
+https://reviewremoval.ca/blog/trustpilot-appeal-outcomes-2025.html,404,https://reviewremoval.ca/blog/trustpilot-appeal-outcomes-2025.html,Retired route
+https://reviewremoval.ca/blog/trustpilot-fake-reviews-by-star-rating.html,404,https://reviewremoval.ca/blog/trustpilot-fake-reviews-by-star-rating.html,Retired route
+https://reviewremoval.ca/blog/yelp-reviews-disappear-reappear-data.html,404,https://reviewremoval.ca/blog/yelp-reviews-disappear-reappear-data.html,Retired route
+https://reviewremoval.ca/faq.html,200,https://reviewremoval.ca/faq.html,URL variant or control
+https://reviewremoval.ca/get-started.html,200,https://reviewremoval.ca/get-started.html,URL variant or control
+https://reviewremoval.ca/google-review-help.html,200,https://reviewremoval.ca/google-review-help.html,URL variant or control
+https://reviewremoval.ca/google-review-removal-cost-canada,200,https://reviewremoval.ca/google-review-removal-cost-canada,URL variant or control
+https://reviewremoval.ca/guides.html,200,https://reviewremoval.ca/guides.html,URL variant or control
+https://reviewremoval.ca/how-it-works.html,200,https://reviewremoval.ca/how-it-works.html,URL variant or control
+https://reviewremoval.ca/index.html,200,https://reviewremoval.ca/index.html,Additional live check
+https://reviewremoval.ca/index.html?utm_source=internal-audit,200,https://reviewremoval.ca/index.html?utm_source=internal-audit,URL variant or control
+https://reviewremoval.ca/platforms.html,404,https://reviewremoval.ca/platforms.html,Retired route
+https://reviewremoval.ca/press.html,200,https://reviewremoval.ca/press.html,URL variant or control
+https://reviewremoval.ca/pricing.html,200,https://reviewremoval.ca/pricing.html,URL variant or control
+https://reviewremoval.ca/quote.html,200,https://reviewremoval.ca/quote.html,URL variant or control
+https://reviewremoval.ca/remove-booking-com-reviews.html,404,https://reviewremoval.ca/remove-booking-com-reviews.html,Retired route
+https://reviewremoval.ca/remove-facebook-reviews.html,404,https://reviewremoval.ca/remove-facebook-reviews.html,Retired route
+https://reviewremoval.ca/remove-glassdoor-reviews.html,404,https://reviewremoval.ca/remove-glassdoor-reviews.html,Retired route
+https://reviewremoval.ca/remove-indeed-reviews.html,404,https://reviewremoval.ca/remove-indeed-reviews.html,Retired route
+https://reviewremoval.ca/remove-tripadvisor-reviews.html,404,https://reviewremoval.ca/remove-tripadvisor-reviews.html,Retired route
+https://reviewremoval.ca/remove-trustpilot-reviews.html,404,https://reviewremoval.ca/remove-trustpilot-reviews.html,Retired route
+https://reviewremoval.ca/remove-yelp-reviews.html,404,https://reviewremoval.ca/remove-yelp-reviews.html,Retired route
+https://reviewremoval.ca/removed-test-example.html,404,https://reviewremoval.ca/removed-test-example.html,Nonexistent test route
+https://reviewremoval.ca/review-policy.html,200,https://reviewremoval.ca/review-policy.html,URL variant or control
+https://reviewremoval.ca/service-areas.html,200,https://reviewremoval.ca/service-areas.html,URL variant or control
+https://reviewremoval.ca/site-information.html,200,https://reviewremoval.ca/site-information.html,URL variant or control
+https://reviewremoval.ca/technical-audit-unlisted-example,404,https://reviewremoval.ca/technical-audit-unlisted-example,Nonexistent test route
+https://www.reviewremoval.ca/,200,https://reviewremoval.ca/,URL variant or control

@@ -34,11 +34,7 @@ const posts = [
     coverAlt: "An HVAC technician inspecting a residential furnace with a flashlight",
     serviceLabel: "Request a free HVAC review assessment",
     serviceSummary: "Send the public review link and a short description of the service or company the post describes. We’ll check which evidence supports the concern.",
-    relatedSlugs: [
-      "google-review-removal-renovation-contractors",
-      "review-report-evidence-checklist",
-      "report-google-review-appeal"
-    ],
+    relatedSlugs: ['google-reviews-for-a-service-area-business', 'google-review-removal-renovation-contractors', 'report-google-review-appeal'],
     intro: "A homeowner with a failed furnace may call the first local contractor who looks trustworthy and has a crew available. A review about a missed repair or an unexpected call-out fee can change that choice. If the post describes a different business or appears to be fabricated, ReviewRemoval can assess the public review for a potential Google policy violation.",
     chart: {
       "title": "What a qualified call contributes",
@@ -65,7 +61,7 @@ const posts = [
     },
     sections: [
       ['dispatch', "Start with the dispatch log", `
-        <p>Compare the service, city, call-out terms and approximate date in the review with your dispatch notes. Someone can have a genuine experience with your business by booking a visit or talking to a dispatcher, even when the repair never happened. An unrecognized display name is a reason to check, and evidence that names a different HVAC company gives you something more specific to report.</p>
+        <p>Compare the service, city, call-out terms and approximate date in the review with your dispatch notes. Someone can have <a href="genuine-experience-without-purchase.html">a genuine experience with your business</a> by booking a visit or talking to a dispatcher, even when the repair never happened. An unrecognized display name is a reason to check, and evidence that names a different HVAC company gives you something more specific to report.</p>
         <p>Consider a fictional example. A review on an Ottawa firm’s listing refers to an emergency boiler call in a town outside its service area and names another contractor. Save the public review link, a screenshot and the public details about the other business. If the post merely mentions a fee your company actually charges, route the complaint to the service manager. <a href="https://support.google.com/contributionpolicy/answer/7400114">Google Maps content policies</a>.</p>
       `],
       ['value', "Put a value on the calls you can serve", `
@@ -91,12 +87,8 @@ const posts = [
     coverAlt: "An unoccupied medical aesthetics consultation room with two chairs and a desk",
     serviceLabel: "Request a free med spa assessment",
     serviceSummary: "Share the public review link and a brief description of the policy concern. Keep treatment records, appointment details and patient photos within the clinic.",
-    relatedSlugs: [
-      "google-review-removal-optometry-clinics",
-      "google-review-removal-physiotherapy-clinics",
-      "review-removal-questions-answered"
-    ],
-    intro: "A person checking a clinic before booking a consultation may be looking for clear information about the provider, the procedure and the fees. A review that names a practitioner who has never worked at the clinic or shows someone else’s identifiable treatment information calls for a closer look. ReviewRemoval helps Canadian medical aesthetics clinics assess the public post and work out what to report.",
+    relatedSlugs: ['dental-practice-review-patient-details', 'practitioner-or-clinic-which-google-profile-to-review', 'google-review-removal-optometry-clinics'],
+    intro: "A person checking a clinic before booking a consultation may be looking for clear information about the provider, the procedure and the fees. A review that names <a href=\"practitioner-or-clinic-which-google-profile-to-review.html\">a practitioner who has never worked at the clinic</a> or shows someone else’s identifiable treatment information calls for a closer look. ReviewRemoval helps Canadian medical aesthetics clinics assess the public post and work out what to report.",
     chart: {
       "title": "Cost if three reviews are approved",
       "subtitle": "ReviewRemoval fees before applicable taxes",
@@ -151,11 +143,7 @@ const posts = [
     coverAlt: "A venue coordinator arranging chairs in a wedding reception hall",
     serviceLabel: "Request a free venue review assessment",
     serviceSummary: "Send the public review and the detail that points to a different venue or vendor. Keep event contracts, guest details and invoices private.",
-    relatedSlugs: [
-      "review-report-evidence-checklist",
-      "report-google-review-appeal",
-      "google-review-removal-real-estate-agents"
-    ],
+    relatedSlugs: ['funeral-home-attendee-google-review', 'google-review-contract-dispute-refund', 'google-review-wrong-business-location'],
     intro: "A couple finds two spaces with the right capacity and starts narrowing down dates. A Google review says your venue kept a deposit or ran out of food. The booking may involve your staff, a vendor you hired, or an independent vendor the couple selected. ReviewRemoval can assess a suspected policy violation once you’ve worked out whose service the review describes.",
     chart: {
       "title": "From venue enquiry to booking",
@@ -193,7 +181,7 @@ const posts = [
         <p>If early enquiries fall, check what your profile says about capacity, availability and the next step. If tours happen and bookings fall, look at price, included services and timing as well as reviews. The chart is a way to diagnose where to look.</p>
       `],
       ['evidence', "Write down what you can substantiate", `
-        <p>Preserve the review link and the wording about the venue, location or service it describes. Keep event contracts, attendee names, photos and payment details private. If there is a demand for money in exchange for the review disappearing, retain the message and relevant links. Google has a separate process for those demands. <a href="https://support.google.com/business/answer/16404809">Google’s extortion reporting guidance</a>.</p>
+        <p>Preserve the review link and the wording about the venue, location or service it describes. Keep event contracts, attendee names, photos and payment details private. If there is <a href="google-review-extortion-demand.html">a demand for money in exchange for the review disappearing</a>, retain the message and relevant links. Google has a separate process for those demands. <a href="https://support.google.com/business/answer/16404809">Google’s extortion reporting guidance</a>.</p>
       `],
       ['help', "Get a second look before you report", `
         <p>Send the public link and the most useful fact about the other event or vendor. ReviewRemoval can help determine which cases have a policy basis, prepare the report for approved work and handle agreed follow-up. <a href="../google-review-removal-checker.html">Screen a review for a possible violation</a> · <a href="review-report-evidence-checklist.html">Prepare the facts for reporting</a>.</p>
@@ -210,12 +198,8 @@ const posts = [
     coverAlt: "An empty child care classroom with small wooden chairs and shelves of toys",
     serviceLabel: "Request a free child care centre assessment",
     serviceSummary: "Send a public link and describe the potential policy concern in general terms. Keep children’s names, photos and family records private.",
-    relatedSlugs: [
-      "review-report-evidence-checklist",
-      "report-google-review-appeal",
-      "google-review-removal-physiotherapy-clinics"
-    ],
-    intro: "A family checking a child care centre may have only a few openings to consider. A review about a different branch can make it harder to decide which centre to contact. When the post exposes a child’s private information, the director also needs to consider the centre’s privacy and safeguarding procedures. ReviewRemoval can assess whether the public post raises a Google policy issue.",
+    relatedSlugs: ['google-review-shares-private-information', 'google-school-ratings-category-change', 'report-google-review-photo'],
+    intro: "A family checking a child care centre may have only a few openings to consider. A review about a different branch can make it harder to decide which centre to contact. When the post exposes <a href=\"google-review-shares-private-information.html\">a child’s private information</a>, the director also needs to consider the centre’s privacy and safeguarding procedures. ReviewRemoval can assess whether the public post raises a Google policy issue.",
     chart: {
       "title": "What makes child care hard to find",
       "subtitle": "Canadian parents using care who reported difficulty, 2025",
@@ -272,12 +256,8 @@ const posts = [
     coverAlt: "Two lawyers reviewing a closed folder at a conference table",
     serviceLabel: "Request a free law firm review assessment",
     serviceSummary: "Provide the public link and a short, non-confidential description. Leave client names, documents and case history out of the request.",
-    relatedSlugs: [
-      "review-report-evidence-checklist",
-      "google-review-removal-real-estate-agents",
-      "report-google-review-appeal"
-    ],
-    intro: "A prospective client can read your Google profile before calling about a sensitive matter. A review naming the wrong firm or describing an unrelated matter can raise questions before intake. ReviewRemoval can assess the public facts for a policy concern. Start by agreeing internally on what the firm can share.",
+    relatedSlugs: ['macdonald-lawyer-opposing-party-review', 'legal-request-versus-maps-report', 'report-google-review-appeal'],
+    intro: "A prospective client can read your Google profile before calling about a sensitive matter. A review naming the wrong firm or describing an unrelated matter can raise questions before intake. <a href=\"/\">ReviewRemoval can assess the public facts</a> for a policy concern. Start by agreeing internally on what the firm can share.",
     chart: {
       "title": "The staff time spent on a report",
       "subtitle": "Illustration at a blended internal cost of CAD $100 per hour",

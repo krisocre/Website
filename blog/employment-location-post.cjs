@@ -17,7 +17,7 @@ module.exports = [
     },
     serviceLabel: 'Assess a possible employment conflict',
     serviceSummary: 'For a free assessment, send the public Google review link and one sentence about the work connection you can substantiate. Keep personnel records with your business.',
-    relatedSlugs: ['review-report-evidence-checklist', 'google-review-shares-private-information'],
+    relatedSlugs: ['contractor-family-conflicts', 'review-report-evidence-checklist', 'report-one-passage-in-mixed-google-review'],
     toc: [
       ['relationship', 'What Google’s policy covers'],
       ['three-posts', 'Three posts from the same café'],
@@ -45,7 +45,7 @@ module.exports = [
 
       <h2 id="follow-up">File the report and keep the decision</h2>
       <p>Open the review on the affected Business Profile and use its reporting control. Select the available reason that best matches the facts. Keep the review link, the date and any status Google provides. If Google finds no violation, check whether its tool offers a one-time appeal. Prepare the particular work-related passage or corroborating fact you want reconsidered. <a href="${reportingGuide}">Google’s reporting and appeal instructions</a>.</p>
-      <p>You can use that route yourself for free. If you want someone to review a mixed customer-and-employee case before you use an appeal, ReviewRemoval can assess the public post and explain the work it could undertake. <a href="../google-review-removal-process.html#existing-report">See what an assessment covers after a report</a>.</p>
+      <p>You can use that route yourself for free. If you want someone to review a mixed customer-and-employee case before you use an appeal, <a href="/">ReviewRemoval can assess the public post</a> and explain the work it could undertake. <a href="../google-review-removal-process.html#existing-report">See what an assessment covers after a report</a>.</p>
     `
   },
   {
@@ -63,7 +63,7 @@ module.exports = [
     },
     serviceLabel: 'Assess a misplaced Google review',
     serviceSummary: 'Send the review link, the affected branch and the location detail that seems inconsistent. We can assess the mismatch before you decide whether to approve paid work.',
-    relatedSlugs: ['review-report-evidence-checklist', 'google-reviews-after-buying-a-business'],
+    relatedSlugs: ['google-review-qr-code-opens-wrong-branch', 'google-reviews-after-buying-a-business', 'practitioner-or-clinic-which-google-profile-to-review'],
     toc: [
       ['compare', 'Compare the two locations'],
       ['worked-example', 'An Ottawa branch mix-up'],
@@ -90,7 +90,7 @@ module.exports = [
       <p>If the public facts support a location mismatch, open the affected listing, report the review and choose the available reason that fits. Save the status with that branch’s URL. For several locations, the <a href="../google-review-case-tracker.html">Google review case tracker</a> lets the next manager find the original report. If there is already a decision, check the available appeal route before filing again. <a href="${reportingGuide}">Google’s review reporting and status instructions</a>.</p>
 
       <h2 id="profile-change">Did several old reviews appear together?</h2>
-      <p>A collection of old reviews appearing after a relocation or profile change calls for a different check. Find the old and current profiles and record when the business moved. Google has separate guidance on when reviews can follow a business to a new profile. Look there before treating each historical review as an individual wrong-branch complaint. <a href="https://support.google.com/business/answer/3098204?hl=en">Google’s guidance on moving reviews across Business Profiles</a>.</p>
+      <p>A collection of old reviews appearing <a href="google-review-removal-relocation-old-address.html">after a relocation or profile change</a> calls for a different check. Find the old and current profiles and record when the business moved. Google has separate guidance on when reviews can follow a business to a new profile. Look there before treating each historical review as an individual wrong-branch complaint. <a href="https://support.google.com/business/answer/3098204?hl=en">Google’s guidance on moving reviews across Business Profiles</a>.</p>
     `
   }
 ];

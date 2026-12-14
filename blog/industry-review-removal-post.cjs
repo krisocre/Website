@@ -16,7 +16,7 @@ module.exports = [
     coverAlt: 'Two agents looking over printed property photos at an office desk',
     serviceLabel: 'Request a free brokerage assessment',
     serviceSummary: 'Share the affected public Google profile or review link and the detail that connects the review to another agent or business.',
-    relatedSlugs: ['review-report-evidence-checklist', 'google-review-removal-rating-impact-study', 'review-removal-questions-answered'],
+    relatedSlugs: ['google-review-wrong-business-location', 'genuine-experience-without-purchase', 'review-report-evidence-checklist'],
     toc: [
       ['profiles', 'Which profile is involved?'],
       ['evidence', 'What to collect before reporting'],
@@ -34,7 +34,7 @@ module.exports = [
       <ol>
         <li><strong>Pin down the review.</strong> Save its direct link, the date, a screenshot and the name of the profile where it appears.</li>
         <li><strong>Check the relationship.</strong> A reviewer may have attended a consultation, toured a property or dealt with your team from the other side of a transaction. Check for those interactions when there’s no closed deal in your records.</li>
-        <li><strong>Find the clearest fact for the report.</strong> Point out the other brokerage, person or location the post describes. If you suspect a conflict of interest, look for evidence that connects the reviewer to the competing or affiliated business.</li>
+        <li><strong>Find the clearest fact for the report.</strong> Point out the other brokerage, person or location the post describes. If you suspect <a href="contractor-family-conflicts.html">a conflict of interest</a>, look for evidence that connects the reviewer to the competing or affiliated business.</li>
       </ol>
       <p>Google’s policies cover fake engagement and certain conflicts of interest. Genuine criticism about responsiveness, negotiation or fees belongs in your client-feedback process. Keep offers, addresses and client details out of public replies and the initial assessment. <a href="${policy}">Google Maps review policies</a> · <a href="review-report-evidence-checklist.html">ReviewRemoval’s evidence checklist</a>.</p>
 
@@ -59,7 +59,7 @@ module.exports = [
     coverAlt: 'Tradespeople reviewing renovation plans at a workbench in an unfinished kitchen',
     serviceLabel: 'Request a free contractor assessment',
     serviceSummary: 'Send the public link and explain which job and company the post describes. Keep client contracts and addresses in your own records.',
-    relatedSlugs: ['review-report-evidence-checklist', 'report-google-review-appeal', 'review-removal-questions-answered'],
+    relatedSlugs: ['google-review-contract-dispute-refund', 'moving-company-subcontractor-review', 'report-google-review-appeal'],
     toc: [
       ['attribution', 'Whose work does the review describe?'],
       ['records', 'Records that help sort the issue'],
@@ -88,7 +88,7 @@ module.exports = [
 
       {{reviewEvidence}}
       <h2 id="assessment">Give us the facts and hand off the reporting</h2>
-      <p>ReviewRemoval checks the concern for free. For approved paid work, we organize the evidence, prepare the report and follow up as agreed. Our fee is ${fees}. <a href="../google-review-removal-cost-canada.html">See the fee breakdown</a> · <a href="report-google-review-appeal.html">Check what to do after an initial report</a>.</p>
+      <p><a href="/#quote">ReviewRemoval checks the concern for free</a>. For approved paid work, we organize the evidence, prepare the report and follow up as agreed. Our fee is ${fees}. <a href="../google-review-removal-cost-canada.html">See the fee breakdown</a> · <a href="report-google-review-appeal.html">Check what to do after an initial report</a>.</p>
     `
   },
   {
@@ -103,14 +103,14 @@ module.exports = [
     coverAlt: 'An empty optometry exam room with a phoropter and a green patient chair',
     serviceLabel: 'Request a free clinic assessment',
     serviceSummary: 'Share the public review link and describe the concern in general terms. Keep patient records and appointment details within the clinic.',
-    relatedSlugs: ['google-review-removal-physiotherapy-clinics', 'review-report-evidence-checklist', 'review-removal-questions-answered'],
+    relatedSlugs: ['practitioner-or-clinic-which-google-profile-to-review', 'google-review-shares-private-information', 'google-review-removal-physiotherapy-clinics'],
     toc: [
       ['booking', 'What patients need before booking'],
       ['privacy', 'A triage plan for the front desk'],
       ['measure', 'What to measure at each location'],
       ['assessment', 'Get a free assessment']
     ],
-    intro: 'A patient searching for an eye exam sees a post about an eyewear return and assumes it describes your clinic’s billing. The post may be about a separate optical shop. ReviewRemoval helps Canadian clinics check whether a mix-up, harassment or a privacy issue gives them grounds to report a Google review.',
+    intro: 'A patient searching for an eye exam sees a post about an eyewear return and assumes it describes your clinic’s billing. The post may be about <a href="practitioner-or-clinic-which-google-profile-to-review.html">a separate optical shop</a>. ReviewRemoval helps Canadian clinics check whether a mix-up, harassment or a privacy issue gives them grounds to report a Google review.',
     body: `
       <h2 id="booking">Make exam information easy to find</h2>
       <p>A prospective patient needs to know which location offers exams, where to book and how to confirm fees or coverage. Review those details on Google and on the booking page for each branch. If a review describes another business with a similar name, save the text that identifies it. If your practice also sells eyewear, genuine feedback about that experience may belong on your profile.</p>

@@ -12,8 +12,8 @@ const source = fs.readFileSync(path.join(root, 'google-apps-script.gs'), 'utf8')
 const protectedEndpoint = 'https://script.google.com/macros/s/AKfycbzK_hATDZaXApgEUITdZ1kgF6VirBLCpcK1q3tmiFoWhG2AZpy_B6uOy5CFjTejVo8T/exec';
 const sharedEndpoint = 'https://script.google.com/macros/s/AKfycby4mQu0BJFu8Jmbw_zZPzrBb9TF_YRw4j0Ayu3PFvwgicSN5vtzynX0ASet2utzxtlnMw/exec';
 const formScripts = {
-    'index.html': 'script.js?v=20261130-referring-website',
-    'suppression-avis-google.html': 'script.js?v=20261130-referring-website'
+    'index.html': 'script.js?v=20261208-confirmation',
+    'suppression-avis-google.html': 'script.js?v=20261208-confirmation'
 };
 const formPages = Object.keys(formScripts);
 const frontend = fs.readFileSync(path.join(root, 'script.js'), 'utf8');
