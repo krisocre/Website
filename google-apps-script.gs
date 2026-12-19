@@ -234,7 +234,7 @@ function doPost(e) {
       if (typeof queueCrmLead_ === 'function') {
         try {
           SpreadsheetApp.flush();
-          var savedRow = sheet.getLastRow();
+          var savedRow = typeof savedCanadaCrmRow_ === 'function' ? savedCanadaCrmRow_(sheet, crmReference, timestamp) : sheet.getLastRow();
           queueCrmLead_(sheet, savedRow, 'reviewremoval', {
             requestRef: crmReference,
             name: fullName,
@@ -317,6 +317,10 @@ function retryCrmLeadForwarding() {
   var sheet = SpreadsheetApp.openById(spreadsheetId).getSheetByName(sheetName);
   if (!sheet) throw new Error('The configured submissions tab was not found.');
   return drainCrmLeads_(sheet, 'reviewremoval');
+}
+
+function checkCrmLeadDelivery() {
+  return checkCrmLeadDeliveryForBrand_('reviewremoval');
 }
 
 // Client-detected attribution is a descriptive hint, not verified ad billing data.
