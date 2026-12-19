@@ -30,15 +30,18 @@ module.exports = [
   },
   {
     slug: "second-google-review-after-another-visit",
-    title: "Can a returning customer leave a second Google review?",
-    answer: "Google allows a customer one review per business. A repeat visitor can revise their existing rating and text or post a separate photo update about the later visit.",
+    title: "Can you leave two Google reviews for the same business?",
+    answer: "Google allows one review per customer on a business listing. After a return visit, edit the existing review to update the text or rating. You can also post a photo update without adding another star rating.",
+    updated: "2026-12-19",
     sections: [
-      ["Two visits to one location","A guest who reviewed dinner in May and returned in October can [update the same review](customer-wants-to-correct-google-review.html) to describe both meals. If their aim is to show the new patio, a photo update may suit the visit better. That update does not add a second star rating."],
-      ["Two locations with the same name","Check the street address on each listing. Someone who actually visited two distinct branches should write about the experience at each place. A visit to one branch gives no firsthand basis for reviewing the other."]
+      ["How to update a review after a second visit","On a computer, sign in to Google Maps with the account you used for the review. Open Menu, choose Your contributions, then Reviews. Use the three-dot menu beside the review and select Edit review. You can change the stars, text and attached pictures.\n\nIf both visits matter, say which part describes the first visit and which describes the return visit. Keep the feedback you still stand by. Google says the displayed review date changes to the date of the last edit."],
+      ["When a photo update makes sense","A guest who wants to show a café’s new patio can post a separate photo update in the Maps app. Google allows multiple photo updates, which can include text. If the guest wants to change their rating or describe how service changed, they can [revise the existing review](customer-wants-to-correct-google-review.html)."],
+      ["When a business sees what looks like a duplicate","Start with the direct review links and the street address on each listing. A customer who actually visited two distinct branches can describe the experience at each. On one listing, compare the current review with your dated record to see [whether the existing post was edited](customer-edited-google-review-after-reply.html). Two similar display names or a newer date give little evidence of a second account. If two distinct posts reproduce the same wording, save both links and record what matches before deciding whether to [report repetitive content](repetitive-review-text.html). Google’s rules also address posts from multiple accounts by or at the request of one person."]
     ],
     sources: [
-      ["Google’s guide to customer photo updates","https://support.google.com/business/answer/9867764?hl=en"],
-      ["Google Maps Help on ratings and written reviews","https://support.google.com/maps/answer/6230175?hl=en"]
+      ["Google Business Profile Help on one review per customer and photo updates","https://support.google.com/business/answer/9867764?hl=en-CA"],
+      ["Google Maps Help on editing existing reviews and review dates","https://support.google.com/maps/answer/6230175?hl=en-CA"],
+      ["Google Maps policies on repetitive content and fake engagement","https://support.google.com/contributionpolicy/answer/7400114?hl=en-CA"]
     ],
     visual: ["Return visit","One review"]
   },

@@ -52,7 +52,7 @@ function paragraph(text) {
 function article(entry,group,links,header,footer) {
   const meta=metadata(entry);
   const published=entry.published || '2026-11-28';
-  const dates='<time datetime="'+published+'">'+readableDate(published)+'</time>'+(entry.updated?' ? Updated <time data-updated datetime="'+entry.updated+'">'+readableDate(entry.updated)+'</time>':'');
+  const dates='<time datetime="'+published+'">'+readableDate(published)+'</time>'+(entry.updated?' · Updated <time data-updated datetime="'+entry.updated+'">'+readableDate(entry.updated)+'</time>':'');
   const cover=entry.cover || 'kc-'+entry.slug+'.webp';
   const figure=`<figure class="kc-figure"><img src="assets/${esc(cover)}" width="1200" height="630" alt="${esc(entry.visual.join(' · '))}" decoding="async"></figure>`;
   const blocks=entry.sections.map(([heading,body])=>`<section><h2>${esc(heading)}</h2>${body.split(/\n\s*\n/).map(p=>'<p>'+paragraph(p)+'</p>').join('')}</section>`).join('\n');

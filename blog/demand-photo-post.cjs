@@ -48,12 +48,14 @@ module.exports = [
   },
   {
     slug: 'report-google-review-photo',
-    title: 'How to Report a Customer Photo on Google Maps',
-    heading: 'How do you report a photo on a Google review or Business Profile?',
-    description: 'Find the right report for a photo attached to a Google review, an image in the Maps gallery or a visitor update. Learn what happens to the star rating.',
-    deck: 'A customer can leave a fair review and attach a photo that exposes another customer’s delivery label. You can flag the specific image.',
+    title: 'How to Report a Photo on a Google Review',
+    heading: 'How to report a photo on a Google review or Maps listing',
+    description: 'Report the exact photo attached to a Google review. See the steps in Search and Maps, plus when to flag a whole visitor update or review.',
+    deck: 'Open the specific photo and use its reporting control. The review text and a whole visitor update have their own reporting routes.',
     type: 'Google Maps photo guide',
-    minutes: 3,
+    minutes: 4,
+    updated: '2026-12-19',
+    checkedLabel: 'December 2026',
     leadCover: {
       file: 'report-google-review-photo-lead.webp',
       alt: 'Illustration comparing a photo attached to a starred review and a separate photo in a business listing.',
@@ -66,22 +68,23 @@ module.exports = [
       ['find', 'Find where the image was posted'],
       ['report', 'Report a specific customer photo'],
       ['evidence', 'What makes a useful photo report?'],
-      ['rating', 'Will the star rating change?']
+      ['rating', 'Check the photo and star rating after reporting']
     ],
     body: `
-      <p class="lede">Open the image that concerns you. A business owner can request removal of a customer’s Google Maps photo if it violates policy. The reporting control for the photo lets you identify the exact image, even when it appears alongside a written review. <a href="https://support.google.com/business/answer/6130451?hl=en">Google’s photo reporting instructions</a>.</p>
+      <p class="lede">Report the specific image if the concern is what it shows. If the review text or a whole visitor update also raises a policy issue, assess that contribution separately. <a href="https://support.google.com/business/answer/6130451?hl=en-CA">Google’s photo reporting instructions</a>.</p>
 
       <h2 id="find">Find where the image was posted</h2>
-      <p><strong>Beside a rating.</strong> If the image sits under a customer’s stars and text, save the review link and note which image is involved. If the text describes an ordinary complaint, the image may be the only part you need to flag. If the wording itself raises a policy issue, use the report control on the review and identify that issue separately. <a href="https://support.google.com/business/answer/4596773?hl=en">Google’s review reporting instructions</a>.</p>
+      <p><strong>Beside a rating.</strong> If the image sits under a customer’s stars and text, <a href="copy-link-to-specific-google-review.html">save the review link</a> and note which image is involved. Open it from the review or locate it in the listing’s photo gallery. If the wording itself raises a policy issue, use the report control on the review and identify that issue separately. <a href="https://support.google.com/business/answer/4596773?hl=en-CA">Google’s review reporting instructions</a>.</p>
       <p><strong>In the listing’s photo gallery.</strong> Open the customer image itself. If another branch’s shopfront has turned up in your gallery, you can report the mismatch without hunting for a written review that may never have existed.</p>
-      <p><strong>In a visitor update.</strong> In the Maps app, a customer can post several photos with one update. <a href="report-google-maps-visitor-photo-update.html">To report the whole update</a>, open your profile’s <strong>Updates</strong> section, choose <strong>By visitors</strong> then select <strong>More</strong> and <strong>Report</strong> on the update. To flag one image, find it in <strong>Photos</strong>. <a href="https://support.google.com/business/answer/9867764?hl=en">Google’s guide to visitor photo updates</a>.</p>
+      <p><strong>In a visitor update.</strong> In the Maps app, a customer can post several photos with one update. <a href="report-google-maps-visitor-photo-update.html">To report the whole update</a>, open your profile’s <strong>Updates</strong> section, choose <strong>By visitors</strong> then select <strong>More</strong> and <strong>Report</strong> on the update. To flag one image, find it in <strong>Photos</strong>. <a href="https://support.google.com/business/answer/9867764?hl=en-CA">Google’s guide to visitor photo updates</a>.</p>
 
       <h2 id="report">How to report the photo in Search or Maps</h2>
       <ol>
-        <li><strong>On a computer using Google Search,</strong> open the Business Profile you manage. In <strong>Photos</strong>, choose <strong>View all photos</strong>, select the customer image and click <strong>Report a problem</strong>.</li>
-        <li><strong>On a phone using Google Maps,</strong> tap <strong>Business</strong>, then <strong>See Business Profile</strong> and <strong>Photos</strong>. Tap the image, open its menu and select <strong>Report</strong>.</li>
+        <li><strong>Google Search, for the profile you manage.</strong> Open your Business Profile. Select <strong>Photos</strong>, then <strong>View all photos</strong>. Open the image and select <strong>Report a problem</strong> at the bottom right.</li>
+        <li><strong>Google Maps app, for the profile you manage.</strong> Tap <strong>Business</strong>, <strong>See Business Profile</strong> and <strong>Photos</strong>. Open the image, tap <strong>More</strong> at the top right and select <strong>Report</strong>.</li>
+        <li><strong>Public Google Maps listing.</strong> Open the business from the search results and find the image. On a computer, use the photo’s menu and select <strong>Report a problem</strong>. In the app, open the image and tap its <strong>Report</strong> control. <a href="https://support.google.com/contributionpolicy/answer/7445749?hl=en-CA">Google Maps reporting guidance</a>.</li>
       </ol>
-      <p>Choose the available reason that fits what is visible, then submit once. Google says repeated requests for the same image can slow its review. You can save the date, the branch and a short description of the image for the colleague who checks back. <a href="https://support.google.com/business/answer/6130451?hl=en">Current photo controls and reporting reasons</a>.</p>
+      <p>Choose the reason that fits what is visible, such as a privacy concern or an image of a different place, and submit. Record the date, the branch and a short description of the image for the colleague who checks back. Google says repeated reports of the same image can delay its review. <a href="https://support.google.com/business/answer/6130451?hl=en-CA">Current photo controls and reporting reasons</a>.</p>
 
       <h2 id="evidence">What makes a useful photo report?</h2>
       <p>Here are three fictional cases from the perspective of a shop manager reviewing the gallery.</p>
@@ -91,8 +94,9 @@ module.exports = [
         <li><strong>An unflattering but accurate photo.</strong> A photograph shows boxes in the aisle on delivery day. A clearer picture of the tidied shop could help future visitors, but preferring how the aisle looks now gives little basis to report the older photo. <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=en">Check Google’s Maps content policies</a>.</li>
       </ul>
 
-      <h2 id="rating">Will removing the photo change the star rating?</h2>
-      <p>A visitor photo update contributes no stars to your score. Where a photo accompanies a rated review, the image and the rating are different parts of the contribution. If you flagged the image and it disappears, open the review link again to see whether the text and stars are still there. Record the outcome you can actually see. If a customer adds the image later, compare the current post with your reply. <a href="customer-edited-google-review-after-reply.html">What to do when a Google review is edited</a>. <a href="https://support.google.com/business/answer/3474050?hl=en">Google’s explanation of review types and photo updates</a>.</p>
+      <h2 id="rating">Check the photo and star rating after reporting</h2>
+      <p>A visitor photo update adds no stars to your score. If the photo came with a rated review, open the same review link again to see whether the original text and stars are still visible. An image can disappear while the review remains live. Record the two outcomes separately in the <a href="../google-review-case-tracker.html">case tracker</a>.</p>
+      <p>For a report submitted through Maps, check the app’s <strong>Reports</strong> section for an update if the report appears there. If only the photo changed, compare the current post with what you recorded. A change to the date or the media does not by itself establish why the original image disappeared. <a href="google-maps-report-cancelled-or-restored.html">Understand cancelled or restored Maps reports</a>.</p>
     `
   }
 ];

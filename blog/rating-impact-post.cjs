@@ -4,7 +4,7 @@ const n=value=>value.toLocaleString('en-CA');
 const f=value=>value.toFixed(4);
 const articleUrl=D.article_url;
 const sources={
-  score:'https://support.google.com/business/answer/4801187?hl=en',
+  score:'https://support.google.com/business/answer/4801187?hl=en-CA',
   report:'https://support.google.com/business/answer/4596773?hl=en',
   policy:'https://support.google.com/contributionpolicy/answer/7400114?hl=en',
   ranking:'https://support.google.com/business/answer/7091?hl=en',
@@ -12,6 +12,10 @@ const sources={
   canada:'https://competition-bureau.canada.ca/en/how-we-foster-competition/education-and-outreach/news-releases/bell-canada-reaches-agreement-competition-bureau-over-online-reviews'
 };
 const a=(key,label)=>`<a href="${sources[key]}">${label}</a>`;
+const sameCountExample={count:100,initialStars:441,removedStars:1,addedStars:5};
+const {count,initialStars,removedStars,addedStars}=sameCountExample;
+const afterRemoval=initialStars-removedStars;
+const afterBoth=afterRemoval+addedStars;
 const examples=[20,25,50,100,200,500,1000].map(count=>{
   const r=M.bounds(count,44,1,1);
   return `<tr><th scope="row">${n(count)}</th><td>${f(r.minAfter)}–${f(r.maxAfter)}</td><td>${(r.minDisplay/10).toFixed(1)}${r.minDisplay===r.maxDisplay?'':'–'+(r.maxDisplay/10).toFixed(1)}</td><td>${r.higherDisplay==='all'?'All feasible totals':'Some feasible totals'}</td></tr>`;
@@ -28,9 +32,9 @@ const schema={
 };
 module.exports={
   slug:'google-review-removal-rating-impact-study',type:'Original analysis / Google ratings',art:'1,625',minutes:11,
-  published:D.published,dateLabel:'October 8, 2026',checkedLabel:'October 8, 2026',
+  published:D.published,dateLabel:'October 8, 2026',updated:'2026-12-19',checkedLabel:'December 19, 2026',
   title:'Google review removal and rating changes: a 1,625-scenario study',
-  description:'Will removing a Google review change your star rating? Explore 1,625 modelled inputs, original graphs, a range calculator and open data for Canadian businesses.',
+  description:'Could deleting a one-star Google review change your displayed rating? Calculate the possible range and explore 1,625 modelled scenarios.',
   deck:'A displayed 4.4 hides more than one possible average. Our original sensitivity analysis shows when removing a one-star review changes the display, when the outcome is uncertain, and why review count matters.',
   relatedSlugs:['how-google-business-star-score-is-calculated', 'google-rating-unchanged-after-five-star-review', 'google-review-removal-local-ranking-study'],
   serviceHref:'../index.html#quote',serviceLabel:'Let us assess your Google review',
@@ -44,7 +48,7 @@ module.exports={
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <script src="data/rating-model.js" defer></script>
   <script src="rating-calculator.js" defer></script>`,
-  toc:[['answer','The short answer'],['findings','What we calculated'],['hidden-average','Two identical displays'],['calculator','Calculate your range'],['review-count','Why review count matters'],['thresholds','The threshold map'],['recovery','Adding genuine reviews'],['canada','For Canadian businesses'],['questions','Common questions'],['method','Methods and limits'],['downloads','Data and reuse'],['sources','Primary sources']],
+  toc:[['answer','The short answer'],['findings','What we calculated'],['hidden-average','Two identical displays'],['same-review-count','When the review count stays the same'],['calculator','Calculate your range'],['review-count','Why review count matters'],['thresholds','The threshold map'],['recovery','Adding genuine reviews'],['canada','For Canadian businesses'],['questions','Common questions'],['method','Methods and limits'],['downloads','Data and reuse'],['sources','Primary sources']],
   body:`
   <p class="lede">Removing a review below your current average increases the arithmetic average, provided another rating remains. <strong>The displayed score may stay the same.</strong> In our model, a business showing <strong>4.4 from 100 reviews</strong> can still show 4.4 after one one-star review is removed—or it can show 4.5. The rounded starting score does not contain enough information to tell which outcome applies.</p>
   <p>We built a new, openly reproducible dataset to investigate that uncertainty: <strong>${n(D.summary.inputs)} combinations</strong> of review count, displayed score and number of one-star removals. Each input is checked against the integer totals that whole-star reviews can actually produce. The results, three original figures and a working calculator are available below.</p>
@@ -62,6 +66,9 @@ module.exports={
   <div class="data-table-wrap" tabindex="0" role="region" aria-label="Two illustrative star distributions"><table><caption>Illustrative profiles, each with 100 whole-star ratings; two- and three-star counts are zero.</caption><thead><tr><th>Profile</th><th>1-star</th><th>4-star</th><th>5-star</th><th>Average before</th><th>After removing the 1-star</th><th>Model display after</th></tr></thead><tbody><tr><th scope="row">A</th><td>1</td><td>60</td><td>39</td><td>4.3600</td><td>435 ÷ 99 = 4.3939</td><td>4.4</td></tr><tr><th scope="row">B</th><td>1</td><td>52</td><td>47</td><td>4.4400</td><td>443 ÷ 99 = 4.4747</td><td>4.5</td></tr></tbody></table></div>
   <p class="table-scroll-hint">Swipe horizontally to read the complete table.</p>
   <p>The lesson is practical: <strong>a displayed score and review count cannot always identify the exact effect of removal.</strong> Exact counts at each star rating, from a complete and current set of ratings, would allow a more precise arithmetic calculation. Screenshots of the headline score alone leave a range.</p>
+  <h2 id="same-review-count">Can your rating rise after a removal if the review count stays the same?</h2>
+  <p>Yes. Consider a modelled profile with ${initialStars} stars across ${count} ratings, averaging ${(initialStars/count).toFixed(2)}. Removing one one-star review leaves ${afterRemoval} stars across ${count-1} ratings, averaging ${f(afterRemoval/(count-1))}. The model still displays 4.4. If a new five-star rating appears as well, the count returns to ${count} and the average reaches ${(afterBoth/count).toFixed(2)}, which displays as 4.5 under the study’s rounding assumption.</p>
+  <p>Use the original review link and Google’s decision separately from your score and count. If you want to confirm what happened to a particular review, <a href="check-google-review-already-disappeared.html">check the original link and report status</a>. Google says a <em>new review</em> may take up to two weeks to be reflected in the score. ${a('score','Google’s scoring and timing guidance')}</p>
   <h2 id="calculator">Google review removal rating calculator: get a range</h2>
   <p>Enter the score displayed on Google, the total review count and the reviews you are considering. The calculator checks whether those inputs can coexist and shows the lowest and highest attainable outcomes. It supports removing reviews rated from one to five stars, as long as every review removed has the selected rating.</p>
   <div class="rating-tool"><form data-rating-calculator aria-label="Review removal rating range calculator"><div class="rating-tool-grid"><div><label for="rating-display">Current displayed rating</label><input id="rating-display" name="rating_display" type="number" min="1" max="5" step="0.1" value="4.4" required></div><div><label for="rating-count">Total review count</label><input id="rating-count" name="rating_count" type="number" min="2" max="1000000" step="1" value="100" required></div><div><label for="rating-stars">Star rating of reviews removed</label><select id="rating-stars" name="rating_stars"><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option></select></div><div><label for="rating-removed">Number of reviews removed</label><input id="rating-removed" name="rating_removed" type="number" min="1" max="999999" step="1" value="1" required></div></div><button class="button button-dark" type="submit">Calculate the range <span aria-hidden="true">↓</span></button></form><p class="rating-tool-result" data-rating-result role="status" aria-live="polite" aria-atomic="true">Example: 100 reviews, displayed 4.4, one 1-star review removed. Modelled display afterwards: 4.4–4.5.</p><p data-rating-next hidden>To assess the review itself, <a href="../google-review-removal-checker.html">check its wording against Google’s review policies</a>.</p><p class="research-small">Calculations run in your browser. Inputs are not submitted to our quote form. No account, reviewer names or business URL are needed. The model assumes an unchanged remaining review set and the rounding convention stated above.</p><noscript><p>Enable JavaScript to use the calculator. The tables and downloadable dataset work without it.</p></noscript></div>

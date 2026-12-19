@@ -117,7 +117,13 @@ try {
     }
   }
   if ((sitemap.match(/<loc>/g) || []).length !== pages.length) throw new Error('Sitemap does not list every page');
-  if(!sitemap.includes('<loc>https://example.com/blog/google-review-removal-rating-impact-study.html</loc><lastmod>2026-10-08</lastmod>')) throw new Error('Rating study sitemap date or URL is incorrect');
+  const ratingStudy = fs.readFileSync(path.join(tempRoot,'blog/google-review-removal-rating-impact-study.html'), 'utf8');
+  const ratingStudyUpdated = ratingStudy.match(/<time data-updated datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
+  if (!ratingStudy.includes('<meta property="article:published_time" content="2026-10-08">')
+      || !ratingStudyUpdated
+      || !sitemap.includes(`<loc>https://example.com/blog/google-review-removal-rating-impact-study.html</loc><lastmod>${ratingStudyUpdated}</lastmod>`)) {
+    throw new Error('Rating study publication date, sitemap date or URL is incorrect');
+  }
   if(!sitemap.includes('<loc>https://example.com/blog/index.html</loc><lastmod>2026-11-28</lastmod>')) throw new Error('Blog index sitemap date is incorrect');
   for (const article of require('./' + industryPosts)) {
     const entry = sitemap.split('\n').find(line => line.includes('/blog/' + article.slug + '.html</loc>'));
